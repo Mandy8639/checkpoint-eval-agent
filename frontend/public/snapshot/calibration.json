@@ -1,0 +1,229 @@
+{
+  "scenarios": 36,
+  "tp": 10,
+  "fp": 1,
+  "fn": 1,
+  "tn": 24,
+  "exact_agreement_pct": 94.44,
+  "precision": 0.9091,
+  "recall": 0.9091,
+  "cohens_kappa": 0.869,
+  "rows": [
+    {
+      "scenario_id": "SC-01",
+      "detector_regression": true,
+      "human_regression": true,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-02",
+      "detector_regression": true,
+      "human_regression": true,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-03",
+      "detector_regression": true,
+      "human_regression": true,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-04",
+      "detector_regression": true,
+      "human_regression": true,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-05",
+      "detector_regression": true,
+      "human_regression": true,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-06",
+      "detector_regression": true,
+      "human_regression": true,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-07",
+      "detector_regression": true,
+      "human_regression": true,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-08",
+      "detector_regression": true,
+      "human_regression": true,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-09",
+      "detector_regression": true,
+      "human_regression": true,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-10",
+      "detector_regression": true,
+      "human_regression": true,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-11",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-12",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-13",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-14",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-15",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-16",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-17",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-18",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-19",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-20",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-21",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-22",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-23",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-24",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-25",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-26",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-27",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-28",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-29",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-30",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-31",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-32",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-33",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-34",
+      "detector_regression": false,
+      "human_regression": false,
+      "agree": true
+    },
+    {
+      "scenario_id": "SC-35",
+      "detector_regression": false,
+      "human_regression": true,
+      "agree": false
+    },
+    {
+      "scenario_id": "SC-36",
+      "detector_regression": true,
+      "human_regression": false,
+      "agree": false
+    }
+  ]
+}

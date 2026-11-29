@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "checkpoint-eval-agent"
+version = "0.1.0"
+description = "Bounded forward-deployed evals agent comparing two checkpoints of a fictional voice model over a frozen synthetic scenario corpus: deterministic detectors, regression differ, human-rating calibration, draft checkpoint report behind a human gate, frozen eval, dashboard."
+requires-python = ">=3.11"
+dependencies = ["fastapi", "fastmcp", "httpx", "pydantic", "uvicorn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["frontend", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

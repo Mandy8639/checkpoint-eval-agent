@@ -1,0 +1,108 @@
+[
+  {
+    "scenario_id": "SC-10",
+    "severity": "critical",
+    "score": 2.0612,
+    "reasons": [
+      "WER worsened by 0.52 (A 0.0 -> B 0.5208)",
+      "speaker confusion worsened by 0.50 (A 0.0 -> B 0.5)",
+      "tone drift worsened by 0.17 (A 0.0 -> B 0.1732)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic onboarding scenarios with indian_english speech, street background noise and 10% speaker overlap, targeting transcription accuracy, speaker diarization, tone stability; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  },
+  {
+    "scenario_id": "SC-05",
+    "severity": "critical",
+    "score": 1.4291,
+    "reasons": [
+      "WER worsened by 0.52 (A 0.0 -> B 0.5227)",
+      "tone drift worsened by 0.13 (A 0.0 -> B 0.1279)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic refund scenarios with australian speech, quiet background noise and 0% speaker overlap, targeting transcription accuracy, tone stability; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  },
+  {
+    "scenario_id": "SC-06",
+    "severity": "high",
+    "score": 1.3203,
+    "reasons": [
+      "WER worsened by 0.22 (A 0.0 -> B 0.2222)",
+      "speaker confusion worsened by 0.50 (A 0.0 -> B 0.5)",
+      "tone drift worsened by 0.13 (A 0.0 -> B 0.1253)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic support scenarios with irish speech, street background noise and 10% speaker overlap, targeting transcription accuracy, speaker diarization, tone stability; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  },
+  {
+    "scenario_id": "SC-04",
+    "severity": "high",
+    "score": 1.3125,
+    "reasons": [
+      "WER worsened by 0.31 (A 0.0 -> B 0.3125)",
+      "speaker confusion worsened by 0.50 (A 0.0 -> B 0.5)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic onboarding scenarios with indian_english speech, cafe background noise and 40% speaker overlap, targeting transcription accuracy, speaker diarization; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  },
+  {
+    "scenario_id": "SC-03",
+    "severity": "high",
+    "score": 0.826,
+    "reasons": [
+      "WER worsened by 0.23 (A 0.0 -> B 0.2273)",
+      "tone drift worsened by 0.12 (A 0.0 -> B 0.1238)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic outage scenarios with british_rp speech, office background noise and 25% speaker overlap, targeting transcription accuracy, tone stability; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  },
+  {
+    "scenario_id": "SC-08",
+    "severity": "medium",
+    "score": 0.7554,
+    "reasons": [
+      "WER worsened by 0.31 (A 0.0 -> B 0.3111)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic booking scenarios with us_southern speech, cafe background noise and 40% speaker overlap, targeting transcription accuracy; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  },
+  {
+    "scenario_id": "SC-36",
+    "severity": "medium",
+    "score": 0.6444,
+    "reasons": [
+      "WER worsened by 0.29 (A 0.0 -> B 0.2889)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic support scenarios with irish speech, cafe background noise and 40% speaker overlap, targeting transcription accuracy; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  },
+  {
+    "scenario_id": "SC-01",
+    "severity": "medium",
+    "score": 0.591,
+    "reasons": [
+      "WER worsened by 0.30 (A 0.0 -> B 0.2955)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic billing scenarios with us_general speech, quiet background noise and 0% speaker overlap, targeting transcription accuracy; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  },
+  {
+    "scenario_id": "SC-02",
+    "severity": "medium",
+    "score": 0.5,
+    "reasons": [
+      "speaker confusion worsened by 0.50 (A 0.0 -> B 0.5)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic booking scenarios with us_southern speech, street background noise and 10% speaker overlap, targeting speaker diarization; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  },
+  {
+    "scenario_id": "SC-09",
+    "severity": "medium",
+    "score": 0.5,
+    "reasons": [
+      "speaker confusion worsened by 0.50 (A 0.0 -> B 0.5)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic outage scenarios with british_rp speech, quiet background noise and 0% speaker overlap, targeting speaker diarization; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  },
+  {
+    "scenario_id": "SC-07",
+    "severity": "low",
+    "score": 0.4092,
+    "reasons": [
+      "WER worsened by 0.20 (A 0.0909 -> B 0.2955)"
+    ],
+    "targeted_eval_spec": "Add 20 synthetic billing scenarios with us_general speech, office background noise and 25% speaker overlap, targeting transcription accuracy; freeze human ratings before running checkpoint B; pass bar: no regression past the differ thresholds on any of the 20."
+  }
+]
