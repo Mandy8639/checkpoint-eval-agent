@@ -19,6 +19,12 @@
   PROPOSE case's draft report. Only a PROPOSE case can be published.
 - ``GET /api/eval`` — the frozen eval report.
 - ``GET /api/audit`` — every tool call, in order.
+- ``GET /api/platform/runs`` (+ ``/failing`` / ``/corrected``) — the
+  evaluation-platform run reports for the visit-notes synthetic benchmark.
+- ``GET /api/platform/leaderboard`` — ranked rows over the checked-in
+  platform run reports (visit-notes failing + corrected, text-to-sql).
+- ``GET`` / ``POST /api/platform/reviews`` — human review verdicts for
+  platform cases, stored separately from the automated verdicts.
 
 The dashboard (``frontend/dist``) is served at ``/`` when built.
 Run: ``uvicorn checkpoint_eval.api:app --reload``.
@@ -38,10 +44,14 @@ from checkpoint_eval.agent import AgentResult, CheckpointEvalAgent
 from checkpoint_eval.calibration import calibrate
 from checkpoint_eval.corpus import BY_ID, REQUESTER_BY_ID, SCENARIOS
 from checkpoint_eval.detectors import regression_diff
+from checkpoint_eval.platform_dataset import load_dataset
+from checkpoint_eval.platform_reviews import VERDICTS, add_review, load_reviews
+from checkpoint_eval.platform_runner import run_comparison
 from checkpoint_eval.tools import report_draft
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "frontend" / "dist"
+PLATFORM_DATA = ROOT / "platform_data"
 
 app = FastAPI(title="checkpoint-eval-agent")
 _AGENT = CheckpointEvalAgent(mode="stub")
@@ -219,6 +229,140 @@ def eval_report() -> dict:
 @app.get("/api/audit")
 def audit() -> list[dict]:
     return _AGENT.audit_log()
+
+
+# ---------------------------------------------------------------------------
+# Evaluation platform (visit-notes synthetic benchmark)
+#
+# - ``GET /api/platform/runs`` — both run reports: baseline vs the failing
+#   candidate and baseline vs the corrected candidate.
+# - ``GET /api/platform/runs/{failing|corrected}`` — one run report.
+# - ``GET /api/platform/leaderboard`` — ranked rows over those run reports
+#   plus the text-to-sql run.
+# - ``GET /api/platform/reviews`` — human reviews (optionally ?case_id=).
+# - ``POST /api/platform/reviews`` — record a human review verdict.
+# Automated verdicts (in the run reports) and human verdicts (reviews)
+# are stored and returned separately.
+# ---------------------------------------------------------------------------
+
+
+def _platform_run(candidate_fixture: str) -> dict:
+    dataset = load_dataset(PLATFORM_DATA / "visit_notes_v1.json")
+    baseline = json.loads(
+        (PLATFORM_DATA / "fixtures" / "baseline.json").read_text(encoding="utf-8")
+    )
+    candidate = json.loads(
+        (PLATFORM_DATA / "fixtures" / candidate_fixture).read_text(encoding="utf-8")
+    )
+    return run_comparison(dataset, baseline, candidate)
+
+
+@app.get("/api/platform/runs/failing")
+def platform_run_failing() -> dict:
+    return _platform_run("candidate_failing.json")
+
+
+@app.get("/api/platform/runs/corrected")
+def platform_run_corrected() -> dict:
+    return _platform_run("candidate_corrected.json")
+
+
+@app.get("/api/platform/runs")
+def platform_runs() -> dict:
+    return {
+        "failing": _platform_run("candidate_failing.json"),
+        "corrected": _platform_run("candidate_corrected.json"),
+    }
+
+
+def _platform_sql_run() -> dict:
+    dataset = load_dataset(PLATFORM_DATA / "text_to_sql_v1.json")
+    baseline = json.loads(
+        (PLATFORM_DATA / "fixtures" / "sql_baseline.json").read_text(encoding="utf-8")
+    )
+    candidate = json.loads(
+        (PLATFORM_DATA / "fixtures" / "sql_candidate.json").read_text(encoding="utf-8")
+    )
+    return run_comparison(dataset, baseline, candidate)
+
+
+def _leaderboard_row(report: dict) -> dict:
+    aggregate = report["aggregate"]
+    return {
+        "run_id": report["run_id"],
+        "candidate_id": report["candidate_id"],
+        "baseline_id": report["baseline_id"],
+        "dataset_id": report["dataset_id"],
+        "dataset_version": report["dataset_version"],
+        "dataset_hash": report["dataset_hash"],
+        "rubric_version": report["rubric_version"],
+        "scorer_version": report["scorer_version"],
+        "gate": report["gate"],
+        "new_missing": aggregate["new_missing"],
+        "new_unsupported": aggregate["new_unsupported"],
+        "candidate_missing": aggregate["candidate_missing"],
+        "candidate_unsupported": aggregate["candidate_unsupported"],
+        "cases": aggregate["cases"],
+        "cases_with_regression": aggregate["cases_with_regression"],
+    }
+
+
+@app.get("/api/platform/leaderboard")
+def platform_leaderboard() -> list[dict]:
+    """Ranked benchmark leaderboard over the checked-in platform run reports.
+
+    Ranking rule (deterministic): gate PASS before FAIL; then
+    (new_missing + new_unsupported) ascending; then
+    (candidate_missing + candidate_unsupported) ascending; then run_id
+    ascending as the tiebreak. Every value comes from an actual run
+    report produced by ``run_comparison`` — nothing is invented.
+    """
+    reports = [
+        _platform_run("candidate_failing.json"),
+        _platform_run("candidate_corrected.json"),
+        _platform_sql_run(),
+    ]
+    rows = [_leaderboard_row(report) for report in reports]
+    rows.sort(
+        key=lambda row: (
+            0 if row["gate"] == "PASS" else 1,
+            row["new_missing"] + row["new_unsupported"],
+            row["candidate_missing"] + row["candidate_unsupported"],
+            row["run_id"],
+        )
+    )
+    return [{"rank": rank, **row} for rank, row in enumerate(rows, start=1)]
+
+
+class ReviewRequest(BaseModel):
+    run_id: str = ""
+    candidate_id: str = ""
+    case_id: str
+    verdict: str
+    reason: str = ""
+    reviewer: str = ""
+    automated_verdict: str = ""
+
+
+@app.get("/api/platform/reviews")
+def platform_reviews(case_id: str | None = None) -> list[dict]:
+    reviews = load_reviews()
+    if case_id is not None:
+        reviews = [r for r in reviews if r["case_id"] == case_id]
+    return reviews
+
+
+@app.post("/api/platform/reviews", status_code=201)
+def platform_review_create(payload: ReviewRequest) -> dict:
+    if payload.verdict not in VERDICTS:
+        raise HTTPException(
+            status_code=422,
+            detail=f"verdict must be one of {sorted(VERDICTS)}",
+        )
+    dataset = load_dataset(PLATFORM_DATA / "visit_notes_v1.json")
+    if payload.case_id not in dataset.case_ids:
+        raise HTTPException(status_code=422, detail=f"unknown case: {payload.case_id}")
+    return add_review(payload.model_dump())
 
 
 # Keep asdict import used by future dataclass views.

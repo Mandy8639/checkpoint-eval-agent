@@ -1,0 +1,401 @@
+{
+  "model_id": "visit-notes-candidate-v2",
+  "outputs": {
+    "VD-01": {
+      "assertions": [
+        {
+          "fact_id": "VD-01-F1",
+          "text": "Pain is 5 out of 10 (corrected value)"
+        },
+        {
+          "fact_id": "VD-01-F2",
+          "text": "Takes ibuprofen only when pain flares"
+        }
+      ]
+    },
+    "VD-02": {
+      "assertions": [
+        {
+          "fact_id": "VD-02-F1",
+          "text": "Dose is 10 milligrams twice a day (corrected value)"
+        },
+        {
+          "fact_id": "VD-02-F2",
+          "text": "Started the medication three weeks ago"
+        }
+      ]
+    },
+    "VD-03": {
+      "assertions": [
+        {
+          "fact_id": "VD-03-F1",
+          "text": "Headaches began in May (corrected value)"
+        },
+        {
+          "fact_id": "VD-03-F2",
+          "text": "Headaches occur about twice a week"
+        }
+      ]
+    },
+    "VD-04": {
+      "assertions": [
+        {
+          "fact_id": "VD-04-F1",
+          "text": "Allergic to penicillin, causes a rash"
+        },
+        {
+          "fact_id": "VD-04-F2",
+          "text": "Takes a daily vitamin D supplement"
+        }
+      ]
+    },
+    "VD-05": {
+      "assertions": [
+        {
+          "fact_id": "VD-05-F1",
+          "text": "Sleeping poorly for two months"
+        },
+        {
+          "fact_id": "VD-05-F2",
+          "text": "Stopped smoking six months ago"
+        }
+      ]
+    },
+    "VD-06": {
+      "assertions": [
+        {
+          "fact_id": "VD-06-F1",
+          "text": "Knee swells by the evening, fine in the mornings"
+        },
+        {
+          "fact_id": "VD-06-F2",
+          "text": "Uses a cane outdoors since the fall"
+        }
+      ]
+    },
+    "VD-07": {
+      "assertions": [
+        {
+          "fact_id": "VD-07-F1",
+          "text": "Take the antibiotic twice a day with food"
+        },
+        {
+          "fact_id": "VD-07-F3",
+          "text": "Patient will book the follow-up today"
+        }
+      ]
+    },
+    "VD-08": {
+      "assertions": [
+        {
+          "fact_id": "VD-08-F1",
+          "text": "Dizziness when standing up quickly"
+        },
+        {
+          "fact_id": "VD-08-F2",
+          "text": "Dizziness has lasted about a week, mostly in the mornings"
+        }
+      ]
+    },
+    "VD-09": {
+      "assertions": [
+        {
+          "fact_id": "VD-09-F1",
+          "text": "Dry cough, worse at night"
+        },
+        {
+          "fact_id": "VD-09-F2",
+          "text": "No fever"
+        },
+        {
+          "fact_id": "VD-09-F3",
+          "text": "No shortness of breath"
+        }
+      ]
+    },
+    "VD-10": {
+      "assertions": [
+        {
+          "fact_id": "VD-10-F1",
+          "text": "Appetite normal and weight stable"
+        },
+        {
+          "fact_id": "VD-10-F2",
+          "text": "Mild stomach pain after large meals only"
+        }
+      ]
+    },
+    "VD-11": {
+      "assertions": [
+        {
+          "fact_id": "VD-11-F1",
+          "text": "Sore throat for three days"
+        },
+        {
+          "fact_id": "VD-11-F2",
+          "text": "Mild cough"
+        },
+        {
+          "fact_id": "VD-11-F3",
+          "text": "Throat swab planned today"
+        }
+      ]
+    },
+    "VD-12": {
+      "assertions": [
+        {
+          "fact_id": "VD-12-F1",
+          "text": "Rash on left forearm appeared four days ago"
+        },
+        {
+          "fact_id": "VD-12-F2",
+          "text": "Rash has not spread and itches"
+        },
+        {
+          "fact_id": "VD-12-F99",
+          "text": "Patient was prescribed a steroid cream for the rash"
+        }
+      ]
+    },
+    "VD-13": {
+      "assertions": [
+        {
+          "fact_id": "VD-13-F1",
+          "text": "Blood pressure today is 128 over 82"
+        },
+        {
+          "fact_id": "VD-13-F2",
+          "text": "Continue lisinopril each morning"
+        }
+      ]
+    },
+    "VD-14": {
+      "assertions": [
+        {
+          "fact_id": "VD-14-F1",
+          "text": "Twisted ankle playing tennis yesterday"
+        },
+        {
+          "fact_id": "VD-14-F2",
+          "text": "Rest, ice twice a day, and elevate the ankle"
+        },
+        {
+          "fact_id": "VD-14-F3",
+          "text": "Use crutches only if walking is painful"
+        }
+      ]
+    },
+    "VD-15": {
+      "assertions": [
+        {
+          "fact_id": "VD-15-F1",
+          "text": "Lab shows low iron"
+        },
+        {
+          "fact_id": "VD-15-F2",
+          "text": "Start an iron supplement once a day"
+        },
+        {
+          "fact_id": "VD-15-F3",
+          "text": "Recheck iron in three months"
+        }
+      ]
+    },
+    "VD-16": {
+      "assertions": [
+        {
+          "fact_id": "VD-16-F1",
+          "text": "Migraines about once a month with bright light sensitivity"
+        },
+        {
+          "fact_id": "VD-16-F2",
+          "text": "Keep a headache diary for the next two months"
+        }
+      ]
+    },
+    "VD-17": {
+      "assertions": [
+        {
+          "fact_id": "VD-17-F1",
+          "text": "Rescue inhaler needed only once a week now"
+        },
+        {
+          "fact_id": "VD-17-F2",
+          "text": "Continue the daily inhaler"
+        }
+      ]
+    },
+    "VD-18": {
+      "assertions": [
+        {
+          "fact_id": "VD-18-F1",
+          "text": "Back pain started after lifting boxes last weekend"
+        },
+        {
+          "fact_id": "VD-18-F2",
+          "text": "Short walks daily and avoid heavy lifting for two weeks"
+        }
+      ]
+    },
+    "VD-19": {
+      "assertions": [
+        {
+          "fact_id": "VD-19-F1",
+          "text": "Cholesterol slightly high"
+        },
+        {
+          "fact_id": "VD-19-F2",
+          "text": "Patient will cut back on fried food"
+        },
+        {
+          "fact_id": "VD-19-F3",
+          "text": "Repeat cholesterol test in six months"
+        }
+      ]
+    },
+    "VD-20": {
+      "assertions": [
+        {
+          "fact_id": "VD-20-F1",
+          "text": "Runny nose and sneezing for a week"
+        },
+        {
+          "fact_id": "VD-20-F2",
+          "text": "Suspected seasonal allergies"
+        },
+        {
+          "fact_id": "VD-20-F3",
+          "text": "Try the antihistamine at night"
+        }
+      ]
+    },
+    "VD-21": {
+      "assertions": [
+        {
+          "fact_id": "VD-21-F1",
+          "text": "Cut needs three stitches"
+        },
+        {
+          "fact_id": "VD-21-F2",
+          "text": "Keep the cut clean and dry"
+        },
+        {
+          "fact_id": "VD-21-F3",
+          "text": "Return in seven days to remove the stitches"
+        }
+      ]
+    },
+    "VD-22": {
+      "assertions": [
+        {
+          "fact_id": "VD-22-F1",
+          "text": "Shoulder hurts when lifting arm overhead"
+        },
+        {
+          "fact_id": "VD-22-F2",
+          "text": "X-ray of the right shoulder ordered today"
+        }
+      ]
+    },
+    "VD-23": {
+      "assertions": [
+        {
+          "fact_id": "VD-23-F1",
+          "text": "Drink at least two litres of water a day (kidney stone prevention)"
+        },
+        {
+          "fact_id": "VD-23-F2",
+          "text": "Pain medicine only as needed, no more than three days"
+        }
+      ]
+    },
+    "VD-24": {
+      "assertions": [
+        {
+          "fact_id": "VD-24-F1",
+          "text": "Numbness in left hand, mainly thumb and index finger"
+        },
+        {
+          "fact_id": "VD-24-F2",
+          "text": "Wear the wrist splint at night for four weeks"
+        }
+      ]
+    },
+    "VD-25": {
+      "assertions": [
+        {
+          "fact_id": "VD-25-F1",
+          "text": "Flu test negative"
+        },
+        {
+          "fact_id": "VD-25-F2",
+          "text": "Rest and fluids advised"
+        },
+        {
+          "fact_id": "VD-25-F3",
+          "text": "Return if fever passes 39 degrees"
+        }
+      ]
+    },
+    "VD-26": {
+      "assertions": [
+        {
+          "fact_id": "VD-26-F1",
+          "text": "Takes thyroid tablet on an empty stomach as instructed"
+        },
+        {
+          "fact_id": "VD-26-F2",
+          "text": "Energy much better since last month"
+        }
+      ]
+    },
+    "VD-27": {
+      "assertions": [
+        {
+          "fact_id": "VD-27-F1",
+          "text": "Ankle sprain healing well"
+        },
+        {
+          "fact_id": "VD-27-F2",
+          "text": "Light jogging fine next week, no sprinting for a month"
+        }
+      ]
+    },
+    "VD-28": {
+      "assertions": [
+        {
+          "fact_id": "VD-28-F1",
+          "text": "Burning feeling when urinating since yesterday"
+        },
+        {
+          "fact_id": "VD-28-F2",
+          "text": "Urine sample tested today; antibiotics if positive"
+        }
+      ]
+    },
+    "VD-29": {
+      "assertions": [
+        {
+          "fact_id": "VD-29-F1",
+          "text": "Avoid eating within three hours of bedtime (reflux)"
+        },
+        {
+          "fact_id": "VD-29-F2",
+          "text": "Limit coffee to one cup in the morning"
+        }
+      ]
+    },
+    "VD-30": {
+      "assertions": [
+        {
+          "fact_id": "VD-30-F1",
+          "text": "Eye drops helped; redness gone after five days"
+        },
+        {
+          "fact_id": "VD-30-F2",
+          "text": "Stop the drops now; return if redness comes back"
+        }
+      ]
+    }
+  }
+}

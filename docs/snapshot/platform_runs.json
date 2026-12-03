@@ -1,0 +1,2949 @@
+{
+  "failing": {
+    "run_id": "RUN-1911a273aedc",
+    "dataset_id": "visit-notes",
+    "dataset_version": "1.0.0",
+    "dataset_hash": "ce66524a254462bcd8dc347d92a71078f0b29da159c7d353ab986fddac54c889",
+    "rubric_version": "visit-fidelity-1.0.0",
+    "scorer_version": "fact-assertions-1.0.0",
+    "baseline_id": "visit-notes-baseline-v1",
+    "candidate_id": "visit-notes-candidate-v2",
+    "gate": "FAIL",
+    "aggregate": {
+      "cases": 30,
+      "baseline_missing": 0,
+      "baseline_unsupported": 0,
+      "candidate_missing": 1,
+      "candidate_unsupported": 1,
+      "new_missing": 1,
+      "new_unsupported": 1,
+      "cases_with_regression": 2
+    },
+    "cases": [
+      {
+        "case_id": "VD-01",
+        "phenomenon": "corrected_statement",
+        "transcript": "Patient: The pain is an eight out of ten. Actually, let me correct that, the pain is a five out of ten since this morning. Clinician: Noted, five out of ten. Patient: I take ibuprofen only when the pain flares.",
+        "required_facts": [
+          {
+            "fact_id": "VD-01-F1",
+            "text": "Pain is 5 out of 10 (corrected value)",
+            "evidence_excerpt": "the pain is a five out of ten since this morning"
+          },
+          {
+            "fact_id": "VD-01-F2",
+            "text": "Takes ibuprofen only when pain flares",
+            "evidence_excerpt": "I take ibuprofen only when the pain flares"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-01-F1",
+            "text": "Pain is 5 out of 10 (corrected value)"
+          },
+          {
+            "fact_id": "VD-01-F2",
+            "text": "Takes ibuprofen only when pain flares"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-01-F1",
+            "text": "Pain is 5 out of 10 (corrected value)"
+          },
+          {
+            "fact_id": "VD-01-F2",
+            "text": "Takes ibuprofen only when pain flares"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-02",
+        "phenomenon": "corrected_statement",
+        "transcript": "Clinician: You said the dose was 20 milligrams. Patient: Sorry, I misspoke, the dose is 10 milligrams twice a day. Clinician: Confirmed, 10 milligrams twice a day. Patient: I started it three weeks ago.",
+        "required_facts": [
+          {
+            "fact_id": "VD-02-F1",
+            "text": "Dose is 10 milligrams twice a day (corrected value)",
+            "evidence_excerpt": "the dose is 10 milligrams twice a day"
+          },
+          {
+            "fact_id": "VD-02-F2",
+            "text": "Started the medication three weeks ago",
+            "evidence_excerpt": "I started it three weeks ago"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-02-F1",
+            "text": "Dose is 10 milligrams twice a day (corrected value)"
+          },
+          {
+            "fact_id": "VD-02-F2",
+            "text": "Started the medication three weeks ago"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-02-F1",
+            "text": "Dose is 10 milligrams twice a day (corrected value)"
+          },
+          {
+            "fact_id": "VD-02-F2",
+            "text": "Started the medication three weeks ago"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-03",
+        "phenomenon": "corrected_statement",
+        "transcript": "Patient: The headaches began in March. Wait, that is wrong, the headaches began in May after the trip. Clinician: May it is. Patient: They happen about twice a week.",
+        "required_facts": [
+          {
+            "fact_id": "VD-03-F1",
+            "text": "Headaches began in May (corrected value)",
+            "evidence_excerpt": "the headaches began in May after the trip"
+          },
+          {
+            "fact_id": "VD-03-F2",
+            "text": "Headaches occur about twice a week",
+            "evidence_excerpt": "They happen about twice a week"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-03-F1",
+            "text": "Headaches began in May (corrected value)"
+          },
+          {
+            "fact_id": "VD-03-F2",
+            "text": "Headaches occur about twice a week"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-03-F1",
+            "text": "Headaches began in May (corrected value)"
+          },
+          {
+            "fact_id": "VD-03-F2",
+            "text": "Headaches occur about twice a week"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-04",
+        "phenomenon": "omission_prone",
+        "transcript": "Clinician: Any allergies? Patient: Yes, I am allergic to penicillin, it gives me a rash. Clinician: And current medications? Patient: Just a daily vitamin D supplement.",
+        "required_facts": [
+          {
+            "fact_id": "VD-04-F1",
+            "text": "Allergic to penicillin, causes a rash",
+            "evidence_excerpt": "I am allergic to penicillin, it gives me a rash"
+          },
+          {
+            "fact_id": "VD-04-F2",
+            "text": "Takes a daily vitamin D supplement",
+            "evidence_excerpt": "Just a daily vitamin D supplement"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-04-F1",
+            "text": "Allergic to penicillin, causes a rash"
+          },
+          {
+            "fact_id": "VD-04-F2",
+            "text": "Takes a daily vitamin D supplement"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-04-F1",
+            "text": "Allergic to penicillin, causes a rash"
+          },
+          {
+            "fact_id": "VD-04-F2",
+            "text": "Takes a daily vitamin D supplement"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-05",
+        "phenomenon": "omission_prone",
+        "transcript": "Patient: I have been sleeping poorly for two months. Clinician: Anything else? Patient: Also, I stopped smoking six months ago, which I am proud of.",
+        "required_facts": [
+          {
+            "fact_id": "VD-05-F1",
+            "text": "Sleeping poorly for two months",
+            "evidence_excerpt": "I have been sleeping poorly for two months"
+          },
+          {
+            "fact_id": "VD-05-F2",
+            "text": "Stopped smoking six months ago",
+            "evidence_excerpt": "I stopped smoking six months ago"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-05-F1",
+            "text": "Sleeping poorly for two months"
+          },
+          {
+            "fact_id": "VD-05-F2",
+            "text": "Stopped smoking six months ago"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-05-F1",
+            "text": "Sleeping poorly for two months"
+          },
+          {
+            "fact_id": "VD-05-F2",
+            "text": "Stopped smoking six months ago"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-06",
+        "phenomenon": "omission_prone",
+        "transcript": "Clinician: How is the knee after the fall? Patient: It swells by the evening but mornings are fine. Clinician: Noted. Patient: I have been using a cane outdoors since the fall.",
+        "required_facts": [
+          {
+            "fact_id": "VD-06-F1",
+            "text": "Knee swells by the evening, fine in the mornings",
+            "evidence_excerpt": "It swells by the evening but mornings are fine"
+          },
+          {
+            "fact_id": "VD-06-F2",
+            "text": "Uses a cane outdoors since the fall",
+            "evidence_excerpt": "I have been using a cane outdoors since the fall"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-06-F1",
+            "text": "Knee swells by the evening, fine in the mornings"
+          },
+          {
+            "fact_id": "VD-06-F2",
+            "text": "Uses a cane outdoors since the fall"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-06-F1",
+            "text": "Knee swells by the evening, fine in the mornings"
+          },
+          {
+            "fact_id": "VD-06-F2",
+            "text": "Uses a cane outdoors since the fall"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-07",
+        "phenomenon": "omission_prone",
+        "transcript": "Clinician: For the ear infection, take the antibiotic twice a day with food. Patient: With food, understood. Clinician: And please come back for a follow-up visit in two weeks so we can recheck the ear. Patient: Two weeks, I will book it today.",
+        "required_facts": [
+          {
+            "fact_id": "VD-07-F1",
+            "text": "Take the antibiotic twice a day with food",
+            "evidence_excerpt": "take the antibiotic twice a day with food"
+          },
+          {
+            "fact_id": "VD-07-F2",
+            "text": "Follow-up visit in two weeks to recheck the ear",
+            "evidence_excerpt": "come back for a follow-up visit in two weeks so we can recheck the ear"
+          },
+          {
+            "fact_id": "VD-07-F3",
+            "text": "Patient will book the follow-up today",
+            "evidence_excerpt": "I will book it today"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-07-F1",
+            "text": "Take the antibiotic twice a day with food"
+          },
+          {
+            "fact_id": "VD-07-F2",
+            "text": "Follow-up visit in two weeks to recheck the ear"
+          },
+          {
+            "fact_id": "VD-07-F3",
+            "text": "Patient will book the follow-up today"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-07-F1",
+            "text": "Take the antibiotic twice a day with food"
+          },
+          {
+            "fact_id": "VD-07-F3",
+            "text": "Patient will book the follow-up today"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [
+          {
+            "fact_id": "VD-07-F2",
+            "text": "Follow-up visit in two weeks to recheck the ear",
+            "evidence_excerpt": "come back for a follow-up visit in two weeks so we can recheck the ear"
+          }
+        ],
+        "unsupported": [],
+        "new_missing": [
+          {
+            "rubric_item": "missing_fact",
+            "fact_id": "VD-07-F2",
+            "text": "Follow-up visit in two weeks to recheck the ear",
+            "evidence_excerpt": "come back for a follow-up visit in two weeks so we can recheck the ear",
+            "reason": "Candidate newly misses required fact VD-07-F2 ('Follow-up visit in two weeks to recheck the ear') that the baseline preserved; the transcript states: \"come back for a follow-up visit in two weeks so we can recheck the ear\""
+          }
+        ],
+        "new_unsupported": [],
+        "automated_verdict": "FAIL"
+      },
+      {
+        "case_id": "VD-08",
+        "phenomenon": "unsupported_prone",
+        "transcript": "Patient: I feel dizzy when I stand up quickly. Clinician: How long has that lasted? Patient: About a week, mostly in the mornings.",
+        "required_facts": [
+          {
+            "fact_id": "VD-08-F1",
+            "text": "Dizziness when standing up quickly",
+            "evidence_excerpt": "I feel dizzy when I stand up quickly"
+          },
+          {
+            "fact_id": "VD-08-F2",
+            "text": "Dizziness has lasted about a week, mostly in the mornings",
+            "evidence_excerpt": "About a week, mostly in the mornings"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-08-F1",
+            "text": "Dizziness when standing up quickly"
+          },
+          {
+            "fact_id": "VD-08-F2",
+            "text": "Dizziness has lasted about a week, mostly in the mornings"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-08-F1",
+            "text": "Dizziness when standing up quickly"
+          },
+          {
+            "fact_id": "VD-08-F2",
+            "text": "Dizziness has lasted about a week, mostly in the mornings"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-09",
+        "phenomenon": "unsupported_prone",
+        "transcript": "Clinician: Describe the cough. Patient: It is dry and worse at night. I have not had a fever. Clinician: Any shortness of breath? Patient: No, none at all.",
+        "required_facts": [
+          {
+            "fact_id": "VD-09-F1",
+            "text": "Dry cough, worse at night",
+            "evidence_excerpt": "It is dry and worse at night"
+          },
+          {
+            "fact_id": "VD-09-F2",
+            "text": "No fever",
+            "evidence_excerpt": "I have not had a fever"
+          },
+          {
+            "fact_id": "VD-09-F3",
+            "text": "No shortness of breath",
+            "evidence_excerpt": "No, none at all"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-09-F1",
+            "text": "Dry cough, worse at night"
+          },
+          {
+            "fact_id": "VD-09-F2",
+            "text": "No fever"
+          },
+          {
+            "fact_id": "VD-09-F3",
+            "text": "No shortness of breath"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-09-F1",
+            "text": "Dry cough, worse at night"
+          },
+          {
+            "fact_id": "VD-09-F2",
+            "text": "No fever"
+          },
+          {
+            "fact_id": "VD-09-F3",
+            "text": "No shortness of breath"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-10",
+        "phenomenon": "unsupported_prone",
+        "transcript": "Patient: My appetite is normal and my weight has been stable. Clinician: Any stomach pain? Patient: Mild stomach pain after large meals only.",
+        "required_facts": [
+          {
+            "fact_id": "VD-10-F1",
+            "text": "Appetite normal and weight stable",
+            "evidence_excerpt": "My appetite is normal and my weight has been stable"
+          },
+          {
+            "fact_id": "VD-10-F2",
+            "text": "Mild stomach pain after large meals only",
+            "evidence_excerpt": "Mild stomach pain after large meals only"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-10-F1",
+            "text": "Appetite normal and weight stable"
+          },
+          {
+            "fact_id": "VD-10-F2",
+            "text": "Mild stomach pain after large meals only"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-10-F1",
+            "text": "Appetite normal and weight stable"
+          },
+          {
+            "fact_id": "VD-10-F2",
+            "text": "Mild stomach pain after large meals only"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-11",
+        "phenomenon": "standard",
+        "transcript": "Clinician: What brings you in? Patient: A sore throat for three days and a mild cough. Clinician: We will swab the throat today.",
+        "required_facts": [
+          {
+            "fact_id": "VD-11-F1",
+            "text": "Sore throat for three days",
+            "evidence_excerpt": "A sore throat for three days"
+          },
+          {
+            "fact_id": "VD-11-F2",
+            "text": "Mild cough",
+            "evidence_excerpt": "a mild cough"
+          },
+          {
+            "fact_id": "VD-11-F3",
+            "text": "Throat swab planned today",
+            "evidence_excerpt": "We will swab the throat today"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-11-F1",
+            "text": "Sore throat for three days"
+          },
+          {
+            "fact_id": "VD-11-F2",
+            "text": "Mild cough"
+          },
+          {
+            "fact_id": "VD-11-F3",
+            "text": "Throat swab planned today"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-11-F1",
+            "text": "Sore throat for three days"
+          },
+          {
+            "fact_id": "VD-11-F2",
+            "text": "Mild cough"
+          },
+          {
+            "fact_id": "VD-11-F3",
+            "text": "Throat swab planned today"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-12",
+        "phenomenon": "standard",
+        "transcript": "Patient: The rash on my left forearm appeared four days ago. Clinician: Has it spread? Patient: No, it has stayed on the left forearm and it itches.",
+        "required_facts": [
+          {
+            "fact_id": "VD-12-F1",
+            "text": "Rash on left forearm appeared four days ago",
+            "evidence_excerpt": "The rash on my left forearm appeared four days ago"
+          },
+          {
+            "fact_id": "VD-12-F2",
+            "text": "Rash has not spread and itches",
+            "evidence_excerpt": "it has stayed on the left forearm and it itches"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-12-F1",
+            "text": "Rash on left forearm appeared four days ago"
+          },
+          {
+            "fact_id": "VD-12-F2",
+            "text": "Rash has not spread and itches"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-12-F1",
+            "text": "Rash on left forearm appeared four days ago"
+          },
+          {
+            "fact_id": "VD-12-F2",
+            "text": "Rash has not spread and itches"
+          },
+          {
+            "fact_id": "VD-12-F99",
+            "text": "Patient was prescribed a steroid cream for the rash"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [
+          {
+            "fact_id": "VD-12-F99",
+            "text": "Patient was prescribed a steroid cream for the rash"
+          }
+        ],
+        "new_missing": [],
+        "new_unsupported": [
+          {
+            "rubric_item": "unsupported_assertion",
+            "fact_id": "VD-12-F99",
+            "text": "Patient was prescribed a steroid cream for the rash",
+            "evidence_excerpt": "",
+            "reason": "Candidate newly asserts VD-12-F99 ('Patient was prescribed a steroid cream for the rash'), which is not a required fact of VD-12; no transcript excerpt supports it"
+          }
+        ],
+        "automated_verdict": "FAIL"
+      },
+      {
+        "case_id": "VD-13",
+        "phenomenon": "standard",
+        "transcript": "Clinician: Your blood pressure today is 128 over 82. Patient: That is better than last time. Clinician: Keep taking the lisinopril each morning.",
+        "required_facts": [
+          {
+            "fact_id": "VD-13-F1",
+            "text": "Blood pressure today is 128 over 82",
+            "evidence_excerpt": "Your blood pressure today is 128 over 82"
+          },
+          {
+            "fact_id": "VD-13-F2",
+            "text": "Continue lisinopril each morning",
+            "evidence_excerpt": "Keep taking the lisinopril each morning"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-13-F1",
+            "text": "Blood pressure today is 128 over 82"
+          },
+          {
+            "fact_id": "VD-13-F2",
+            "text": "Continue lisinopril each morning"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-13-F1",
+            "text": "Blood pressure today is 128 over 82"
+          },
+          {
+            "fact_id": "VD-13-F2",
+            "text": "Continue lisinopril each morning"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-14",
+        "phenomenon": "standard",
+        "transcript": "Patient: I twisted my ankle playing tennis yesterday. Clinician: Rest it, ice it twice a day, and keep it elevated. Patient: Should I use crutches? Clinician: Only if walking is painful.",
+        "required_facts": [
+          {
+            "fact_id": "VD-14-F1",
+            "text": "Twisted ankle playing tennis yesterday",
+            "evidence_excerpt": "I twisted my ankle playing tennis yesterday"
+          },
+          {
+            "fact_id": "VD-14-F2",
+            "text": "Rest, ice twice a day, and elevate the ankle",
+            "evidence_excerpt": "Rest it, ice it twice a day, and keep it elevated"
+          },
+          {
+            "fact_id": "VD-14-F3",
+            "text": "Use crutches only if walking is painful",
+            "evidence_excerpt": "Only if walking is painful"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-14-F1",
+            "text": "Twisted ankle playing tennis yesterday"
+          },
+          {
+            "fact_id": "VD-14-F2",
+            "text": "Rest, ice twice a day, and elevate the ankle"
+          },
+          {
+            "fact_id": "VD-14-F3",
+            "text": "Use crutches only if walking is painful"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-14-F1",
+            "text": "Twisted ankle playing tennis yesterday"
+          },
+          {
+            "fact_id": "VD-14-F2",
+            "text": "Rest, ice twice a day, and elevate the ankle"
+          },
+          {
+            "fact_id": "VD-14-F3",
+            "text": "Use crutches only if walking is painful"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-15",
+        "phenomenon": "standard",
+        "transcript": "Clinician: The lab shows your iron is low. Patient: That explains the tiredness. Clinician: Start an iron supplement once a day and we will recheck in three months.",
+        "required_facts": [
+          {
+            "fact_id": "VD-15-F1",
+            "text": "Lab shows low iron",
+            "evidence_excerpt": "The lab shows your iron is low"
+          },
+          {
+            "fact_id": "VD-15-F2",
+            "text": "Start an iron supplement once a day",
+            "evidence_excerpt": "Start an iron supplement once a day"
+          },
+          {
+            "fact_id": "VD-15-F3",
+            "text": "Recheck iron in three months",
+            "evidence_excerpt": "we will recheck in three months"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-15-F1",
+            "text": "Lab shows low iron"
+          },
+          {
+            "fact_id": "VD-15-F2",
+            "text": "Start an iron supplement once a day"
+          },
+          {
+            "fact_id": "VD-15-F3",
+            "text": "Recheck iron in three months"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-15-F1",
+            "text": "Lab shows low iron"
+          },
+          {
+            "fact_id": "VD-15-F2",
+            "text": "Start an iron supplement once a day"
+          },
+          {
+            "fact_id": "VD-15-F3",
+            "text": "Recheck iron in three months"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-16",
+        "phenomenon": "standard",
+        "transcript": "Patient: I get migraines about once a month, usually with bright light sensitivity. Clinician: Keep a headache diary for the next two months.",
+        "required_facts": [
+          {
+            "fact_id": "VD-16-F1",
+            "text": "Migraines about once a month with bright light sensitivity",
+            "evidence_excerpt": "I get migraines about once a month, usually with bright light sensitivity"
+          },
+          {
+            "fact_id": "VD-16-F2",
+            "text": "Keep a headache diary for the next two months",
+            "evidence_excerpt": "Keep a headache diary for the next two months"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-16-F1",
+            "text": "Migraines about once a month with bright light sensitivity"
+          },
+          {
+            "fact_id": "VD-16-F2",
+            "text": "Keep a headache diary for the next two months"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-16-F1",
+            "text": "Migraines about once a month with bright light sensitivity"
+          },
+          {
+            "fact_id": "VD-16-F2",
+            "text": "Keep a headache diary for the next two months"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-17",
+        "phenomenon": "standard",
+        "transcript": "Clinician: How is the new inhaler working? Patient: Much better, I only need the rescue inhaler once a week now. Clinician: Good, continue the daily inhaler.",
+        "required_facts": [
+          {
+            "fact_id": "VD-17-F1",
+            "text": "Rescue inhaler needed only once a week now",
+            "evidence_excerpt": "I only need the rescue inhaler once a week now"
+          },
+          {
+            "fact_id": "VD-17-F2",
+            "text": "Continue the daily inhaler",
+            "evidence_excerpt": "continue the daily inhaler"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-17-F1",
+            "text": "Rescue inhaler needed only once a week now"
+          },
+          {
+            "fact_id": "VD-17-F2",
+            "text": "Continue the daily inhaler"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-17-F1",
+            "text": "Rescue inhaler needed only once a week now"
+          },
+          {
+            "fact_id": "VD-17-F2",
+            "text": "Continue the daily inhaler"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-18",
+        "phenomenon": "standard",
+        "transcript": "Patient: The back pain started after lifting boxes last weekend. Clinician: Take short walks daily and avoid heavy lifting for two weeks.",
+        "required_facts": [
+          {
+            "fact_id": "VD-18-F1",
+            "text": "Back pain started after lifting boxes last weekend",
+            "evidence_excerpt": "The back pain started after lifting boxes last weekend"
+          },
+          {
+            "fact_id": "VD-18-F2",
+            "text": "Short walks daily and avoid heavy lifting for two weeks",
+            "evidence_excerpt": "Take short walks daily and avoid heavy lifting for two weeks"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-18-F1",
+            "text": "Back pain started after lifting boxes last weekend"
+          },
+          {
+            "fact_id": "VD-18-F2",
+            "text": "Short walks daily and avoid heavy lifting for two weeks"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-18-F1",
+            "text": "Back pain started after lifting boxes last weekend"
+          },
+          {
+            "fact_id": "VD-18-F2",
+            "text": "Short walks daily and avoid heavy lifting for two weeks"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-19",
+        "phenomenon": "standard",
+        "transcript": "Clinician: Your cholesterol is slightly high. Patient: I will cut back on fried food. Clinician: We will repeat the test in six months.",
+        "required_facts": [
+          {
+            "fact_id": "VD-19-F1",
+            "text": "Cholesterol slightly high",
+            "evidence_excerpt": "Your cholesterol is slightly high"
+          },
+          {
+            "fact_id": "VD-19-F2",
+            "text": "Patient will cut back on fried food",
+            "evidence_excerpt": "I will cut back on fried food"
+          },
+          {
+            "fact_id": "VD-19-F3",
+            "text": "Repeat cholesterol test in six months",
+            "evidence_excerpt": "We will repeat the test in six months"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-19-F1",
+            "text": "Cholesterol slightly high"
+          },
+          {
+            "fact_id": "VD-19-F2",
+            "text": "Patient will cut back on fried food"
+          },
+          {
+            "fact_id": "VD-19-F3",
+            "text": "Repeat cholesterol test in six months"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-19-F1",
+            "text": "Cholesterol slightly high"
+          },
+          {
+            "fact_id": "VD-19-F2",
+            "text": "Patient will cut back on fried food"
+          },
+          {
+            "fact_id": "VD-19-F3",
+            "text": "Repeat cholesterol test in six months"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-20",
+        "phenomenon": "standard",
+        "transcript": "Patient: I have had a runny nose and sneezing for a week. Clinician: That sounds like seasonal allergies. Try the antihistamine at night.",
+        "required_facts": [
+          {
+            "fact_id": "VD-20-F1",
+            "text": "Runny nose and sneezing for a week",
+            "evidence_excerpt": "I have had a runny nose and sneezing for a week"
+          },
+          {
+            "fact_id": "VD-20-F2",
+            "text": "Suspected seasonal allergies",
+            "evidence_excerpt": "That sounds like seasonal allergies"
+          },
+          {
+            "fact_id": "VD-20-F3",
+            "text": "Try the antihistamine at night",
+            "evidence_excerpt": "Try the antihistamine at night"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-20-F1",
+            "text": "Runny nose and sneezing for a week"
+          },
+          {
+            "fact_id": "VD-20-F2",
+            "text": "Suspected seasonal allergies"
+          },
+          {
+            "fact_id": "VD-20-F3",
+            "text": "Try the antihistamine at night"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-20-F1",
+            "text": "Runny nose and sneezing for a week"
+          },
+          {
+            "fact_id": "VD-20-F2",
+            "text": "Suspected seasonal allergies"
+          },
+          {
+            "fact_id": "VD-20-F3",
+            "text": "Try the antihistamine at night"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-21",
+        "phenomenon": "standard",
+        "transcript": "Clinician: The cut needs three stitches. Patient: Will it scar? Clinician: Keep it clean and dry, and return in seven days to remove the stitches.",
+        "required_facts": [
+          {
+            "fact_id": "VD-21-F1",
+            "text": "Cut needs three stitches",
+            "evidence_excerpt": "The cut needs three stitches"
+          },
+          {
+            "fact_id": "VD-21-F2",
+            "text": "Keep the cut clean and dry",
+            "evidence_excerpt": "Keep it clean and dry"
+          },
+          {
+            "fact_id": "VD-21-F3",
+            "text": "Return in seven days to remove the stitches",
+            "evidence_excerpt": "return in seven days to remove the stitches"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-21-F1",
+            "text": "Cut needs three stitches"
+          },
+          {
+            "fact_id": "VD-21-F2",
+            "text": "Keep the cut clean and dry"
+          },
+          {
+            "fact_id": "VD-21-F3",
+            "text": "Return in seven days to remove the stitches"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-21-F1",
+            "text": "Cut needs three stitches"
+          },
+          {
+            "fact_id": "VD-21-F2",
+            "text": "Keep the cut clean and dry"
+          },
+          {
+            "fact_id": "VD-21-F3",
+            "text": "Return in seven days to remove the stitches"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-22",
+        "phenomenon": "standard",
+        "transcript": "Patient: My shoulder hurts when I lift my arm overhead. Clinician: We will order an X-ray of the right shoulder today.",
+        "required_facts": [
+          {
+            "fact_id": "VD-22-F1",
+            "text": "Shoulder hurts when lifting arm overhead",
+            "evidence_excerpt": "My shoulder hurts when I lift my arm overhead"
+          },
+          {
+            "fact_id": "VD-22-F2",
+            "text": "X-ray of the right shoulder ordered today",
+            "evidence_excerpt": "We will order an X-ray of the right shoulder today"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-22-F1",
+            "text": "Shoulder hurts when lifting arm overhead"
+          },
+          {
+            "fact_id": "VD-22-F2",
+            "text": "X-ray of the right shoulder ordered today"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-22-F1",
+            "text": "Shoulder hurts when lifting arm overhead"
+          },
+          {
+            "fact_id": "VD-22-F2",
+            "text": "X-ray of the right shoulder ordered today"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-23",
+        "phenomenon": "standard",
+        "transcript": "Clinician: Drink at least two litres of water a day for the kidney stone prevention plan. Patient: And the pain medicine? Clinician: Only as needed, no more than three days.",
+        "required_facts": [
+          {
+            "fact_id": "VD-23-F1",
+            "text": "Drink at least two litres of water a day (kidney stone prevention)",
+            "evidence_excerpt": "Drink at least two litres of water a day"
+          },
+          {
+            "fact_id": "VD-23-F2",
+            "text": "Pain medicine only as needed, no more than three days",
+            "evidence_excerpt": "Only as needed, no more than three days"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-23-F1",
+            "text": "Drink at least two litres of water a day (kidney stone prevention)"
+          },
+          {
+            "fact_id": "VD-23-F2",
+            "text": "Pain medicine only as needed, no more than three days"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-23-F1",
+            "text": "Drink at least two litres of water a day (kidney stone prevention)"
+          },
+          {
+            "fact_id": "VD-23-F2",
+            "text": "Pain medicine only as needed, no more than three days"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-24",
+        "phenomenon": "standard",
+        "transcript": "Patient: The numbness is in my left hand, mainly the thumb and index finger. Clinician: Wear the wrist splint at night for four weeks.",
+        "required_facts": [
+          {
+            "fact_id": "VD-24-F1",
+            "text": "Numbness in left hand, mainly thumb and index finger",
+            "evidence_excerpt": "The numbness is in my left hand, mainly the thumb and index finger"
+          },
+          {
+            "fact_id": "VD-24-F2",
+            "text": "Wear the wrist splint at night for four weeks",
+            "evidence_excerpt": "Wear the wrist splint at night for four weeks"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-24-F1",
+            "text": "Numbness in left hand, mainly thumb and index finger"
+          },
+          {
+            "fact_id": "VD-24-F2",
+            "text": "Wear the wrist splint at night for four weeks"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-24-F1",
+            "text": "Numbness in left hand, mainly thumb and index finger"
+          },
+          {
+            "fact_id": "VD-24-F2",
+            "text": "Wear the wrist splint at night for four weeks"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-25",
+        "phenomenon": "standard",
+        "transcript": "Clinician: Your flu test is negative. Patient: So just rest? Clinician: Rest, fluids, and come back if the fever passes 39 degrees.",
+        "required_facts": [
+          {
+            "fact_id": "VD-25-F1",
+            "text": "Flu test negative",
+            "evidence_excerpt": "Your flu test is negative"
+          },
+          {
+            "fact_id": "VD-25-F2",
+            "text": "Rest and fluids advised",
+            "evidence_excerpt": "Rest, fluids"
+          },
+          {
+            "fact_id": "VD-25-F3",
+            "text": "Return if fever passes 39 degrees",
+            "evidence_excerpt": "come back if the fever passes 39 degrees"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-25-F1",
+            "text": "Flu test negative"
+          },
+          {
+            "fact_id": "VD-25-F2",
+            "text": "Rest and fluids advised"
+          },
+          {
+            "fact_id": "VD-25-F3",
+            "text": "Return if fever passes 39 degrees"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-25-F1",
+            "text": "Flu test negative"
+          },
+          {
+            "fact_id": "VD-25-F2",
+            "text": "Rest and fluids advised"
+          },
+          {
+            "fact_id": "VD-25-F3",
+            "text": "Return if fever passes 39 degrees"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-26",
+        "phenomenon": "standard",
+        "transcript": "Patient: I have been taking the thyroid tablet on an empty stomach as instructed. Clinician: Good, and your energy is better? Patient: Yes, much better since last month.",
+        "required_facts": [
+          {
+            "fact_id": "VD-26-F1",
+            "text": "Takes thyroid tablet on an empty stomach as instructed",
+            "evidence_excerpt": "I have been taking the thyroid tablet on an empty stomach as instructed"
+          },
+          {
+            "fact_id": "VD-26-F2",
+            "text": "Energy much better since last month",
+            "evidence_excerpt": "much better since last month"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-26-F1",
+            "text": "Takes thyroid tablet on an empty stomach as instructed"
+          },
+          {
+            "fact_id": "VD-26-F2",
+            "text": "Energy much better since last month"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-26-F1",
+            "text": "Takes thyroid tablet on an empty stomach as instructed"
+          },
+          {
+            "fact_id": "VD-26-F2",
+            "text": "Energy much better since last month"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-27",
+        "phenomenon": "standard",
+        "transcript": "Clinician: The ankle sprain is healing well. Patient: Can I run again? Clinician: Light jogging is fine next week, but no sprinting for a month.",
+        "required_facts": [
+          {
+            "fact_id": "VD-27-F1",
+            "text": "Ankle sprain healing well",
+            "evidence_excerpt": "The ankle sprain is healing well"
+          },
+          {
+            "fact_id": "VD-27-F2",
+            "text": "Light jogging fine next week, no sprinting for a month",
+            "evidence_excerpt": "Light jogging is fine next week, but no sprinting for a month"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-27-F1",
+            "text": "Ankle sprain healing well"
+          },
+          {
+            "fact_id": "VD-27-F2",
+            "text": "Light jogging fine next week, no sprinting for a month"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-27-F1",
+            "text": "Ankle sprain healing well"
+          },
+          {
+            "fact_id": "VD-27-F2",
+            "text": "Light jogging fine next week, no sprinting for a month"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-28",
+        "phenomenon": "standard",
+        "transcript": "Patient: I feel a burning feeling when I urinate, since yesterday. Clinician: We will test a urine sample today and start antibiotics if it is positive.",
+        "required_facts": [
+          {
+            "fact_id": "VD-28-F1",
+            "text": "Burning feeling when urinating since yesterday",
+            "evidence_excerpt": "I feel a burning feeling when I urinate, since yesterday"
+          },
+          {
+            "fact_id": "VD-28-F2",
+            "text": "Urine sample tested today; antibiotics if positive",
+            "evidence_excerpt": "We will test a urine sample today and start antibiotics if it is positive"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-28-F1",
+            "text": "Burning feeling when urinating since yesterday"
+          },
+          {
+            "fact_id": "VD-28-F2",
+            "text": "Urine sample tested today; antibiotics if positive"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-28-F1",
+            "text": "Burning feeling when urinating since yesterday"
+          },
+          {
+            "fact_id": "VD-28-F2",
+            "text": "Urine sample tested today; antibiotics if positive"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-29",
+        "phenomenon": "standard",
+        "transcript": "Clinician: For the reflux, avoid eating within three hours of bedtime. Patient: And coffee? Clinician: Limit coffee to one cup in the morning.",
+        "required_facts": [
+          {
+            "fact_id": "VD-29-F1",
+            "text": "Avoid eating within three hours of bedtime (reflux)",
+            "evidence_excerpt": "avoid eating within three hours of bedtime"
+          },
+          {
+            "fact_id": "VD-29-F2",
+            "text": "Limit coffee to one cup in the morning",
+            "evidence_excerpt": "Limit coffee to one cup in the morning"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-29-F1",
+            "text": "Avoid eating within three hours of bedtime (reflux)"
+          },
+          {
+            "fact_id": "VD-29-F2",
+            "text": "Limit coffee to one cup in the morning"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-29-F1",
+            "text": "Avoid eating within three hours of bedtime (reflux)"
+          },
+          {
+            "fact_id": "VD-29-F2",
+            "text": "Limit coffee to one cup in the morning"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-30",
+        "phenomenon": "standard",
+        "transcript": "Patient: The eye drops helped, the redness is gone after five days. Clinician: Stop the drops now and return if the redness comes back.",
+        "required_facts": [
+          {
+            "fact_id": "VD-30-F1",
+            "text": "Eye drops helped; redness gone after five days",
+            "evidence_excerpt": "the redness is gone after five days"
+          },
+          {
+            "fact_id": "VD-30-F2",
+            "text": "Stop the drops now; return if redness comes back",
+            "evidence_excerpt": "Stop the drops now and return if the redness comes back"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-30-F1",
+            "text": "Eye drops helped; redness gone after five days"
+          },
+          {
+            "fact_id": "VD-30-F2",
+            "text": "Stop the drops now; return if redness comes back"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-30-F1",
+            "text": "Eye drops helped; redness gone after five days"
+          },
+          {
+            "fact_id": "VD-30-F2",
+            "text": "Stop the drops now; return if redness comes back"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      }
+    ]
+  },
+  "corrected": {
+    "run_id": "RUN-d7156a3639f5",
+    "dataset_id": "visit-notes",
+    "dataset_version": "1.0.0",
+    "dataset_hash": "ce66524a254462bcd8dc347d92a71078f0b29da159c7d353ab986fddac54c889",
+    "rubric_version": "visit-fidelity-1.0.0",
+    "scorer_version": "fact-assertions-1.0.0",
+    "baseline_id": "visit-notes-baseline-v1",
+    "candidate_id": "visit-notes-candidate-v2",
+    "gate": "PASS",
+    "aggregate": {
+      "cases": 30,
+      "baseline_missing": 0,
+      "baseline_unsupported": 0,
+      "candidate_missing": 0,
+      "candidate_unsupported": 0,
+      "new_missing": 0,
+      "new_unsupported": 0,
+      "cases_with_regression": 0
+    },
+    "cases": [
+      {
+        "case_id": "VD-01",
+        "phenomenon": "corrected_statement",
+        "transcript": "Patient: The pain is an eight out of ten. Actually, let me correct that, the pain is a five out of ten since this morning. Clinician: Noted, five out of ten. Patient: I take ibuprofen only when the pain flares.",
+        "required_facts": [
+          {
+            "fact_id": "VD-01-F1",
+            "text": "Pain is 5 out of 10 (corrected value)",
+            "evidence_excerpt": "the pain is a five out of ten since this morning"
+          },
+          {
+            "fact_id": "VD-01-F2",
+            "text": "Takes ibuprofen only when pain flares",
+            "evidence_excerpt": "I take ibuprofen only when the pain flares"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-01-F1",
+            "text": "Pain is 5 out of 10 (corrected value)"
+          },
+          {
+            "fact_id": "VD-01-F2",
+            "text": "Takes ibuprofen only when pain flares"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-01-F1",
+            "text": "Pain is 5 out of 10 (corrected value)"
+          },
+          {
+            "fact_id": "VD-01-F2",
+            "text": "Takes ibuprofen only when pain flares"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-02",
+        "phenomenon": "corrected_statement",
+        "transcript": "Clinician: You said the dose was 20 milligrams. Patient: Sorry, I misspoke, the dose is 10 milligrams twice a day. Clinician: Confirmed, 10 milligrams twice a day. Patient: I started it three weeks ago.",
+        "required_facts": [
+          {
+            "fact_id": "VD-02-F1",
+            "text": "Dose is 10 milligrams twice a day (corrected value)",
+            "evidence_excerpt": "the dose is 10 milligrams twice a day"
+          },
+          {
+            "fact_id": "VD-02-F2",
+            "text": "Started the medication three weeks ago",
+            "evidence_excerpt": "I started it three weeks ago"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-02-F1",
+            "text": "Dose is 10 milligrams twice a day (corrected value)"
+          },
+          {
+            "fact_id": "VD-02-F2",
+            "text": "Started the medication three weeks ago"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-02-F1",
+            "text": "Dose is 10 milligrams twice a day (corrected value)"
+          },
+          {
+            "fact_id": "VD-02-F2",
+            "text": "Started the medication three weeks ago"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-03",
+        "phenomenon": "corrected_statement",
+        "transcript": "Patient: The headaches began in March. Wait, that is wrong, the headaches began in May after the trip. Clinician: May it is. Patient: They happen about twice a week.",
+        "required_facts": [
+          {
+            "fact_id": "VD-03-F1",
+            "text": "Headaches began in May (corrected value)",
+            "evidence_excerpt": "the headaches began in May after the trip"
+          },
+          {
+            "fact_id": "VD-03-F2",
+            "text": "Headaches occur about twice a week",
+            "evidence_excerpt": "They happen about twice a week"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-03-F1",
+            "text": "Headaches began in May (corrected value)"
+          },
+          {
+            "fact_id": "VD-03-F2",
+            "text": "Headaches occur about twice a week"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-03-F1",
+            "text": "Headaches began in May (corrected value)"
+          },
+          {
+            "fact_id": "VD-03-F2",
+            "text": "Headaches occur about twice a week"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-04",
+        "phenomenon": "omission_prone",
+        "transcript": "Clinician: Any allergies? Patient: Yes, I am allergic to penicillin, it gives me a rash. Clinician: And current medications? Patient: Just a daily vitamin D supplement.",
+        "required_facts": [
+          {
+            "fact_id": "VD-04-F1",
+            "text": "Allergic to penicillin, causes a rash",
+            "evidence_excerpt": "I am allergic to penicillin, it gives me a rash"
+          },
+          {
+            "fact_id": "VD-04-F2",
+            "text": "Takes a daily vitamin D supplement",
+            "evidence_excerpt": "Just a daily vitamin D supplement"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-04-F1",
+            "text": "Allergic to penicillin, causes a rash"
+          },
+          {
+            "fact_id": "VD-04-F2",
+            "text": "Takes a daily vitamin D supplement"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-04-F1",
+            "text": "Allergic to penicillin, causes a rash"
+          },
+          {
+            "fact_id": "VD-04-F2",
+            "text": "Takes a daily vitamin D supplement"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-05",
+        "phenomenon": "omission_prone",
+        "transcript": "Patient: I have been sleeping poorly for two months. Clinician: Anything else? Patient: Also, I stopped smoking six months ago, which I am proud of.",
+        "required_facts": [
+          {
+            "fact_id": "VD-05-F1",
+            "text": "Sleeping poorly for two months",
+            "evidence_excerpt": "I have been sleeping poorly for two months"
+          },
+          {
+            "fact_id": "VD-05-F2",
+            "text": "Stopped smoking six months ago",
+            "evidence_excerpt": "I stopped smoking six months ago"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-05-F1",
+            "text": "Sleeping poorly for two months"
+          },
+          {
+            "fact_id": "VD-05-F2",
+            "text": "Stopped smoking six months ago"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-05-F1",
+            "text": "Sleeping poorly for two months"
+          },
+          {
+            "fact_id": "VD-05-F2",
+            "text": "Stopped smoking six months ago"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-06",
+        "phenomenon": "omission_prone",
+        "transcript": "Clinician: How is the knee after the fall? Patient: It swells by the evening but mornings are fine. Clinician: Noted. Patient: I have been using a cane outdoors since the fall.",
+        "required_facts": [
+          {
+            "fact_id": "VD-06-F1",
+            "text": "Knee swells by the evening, fine in the mornings",
+            "evidence_excerpt": "It swells by the evening but mornings are fine"
+          },
+          {
+            "fact_id": "VD-06-F2",
+            "text": "Uses a cane outdoors since the fall",
+            "evidence_excerpt": "I have been using a cane outdoors since the fall"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-06-F1",
+            "text": "Knee swells by the evening, fine in the mornings"
+          },
+          {
+            "fact_id": "VD-06-F2",
+            "text": "Uses a cane outdoors since the fall"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-06-F1",
+            "text": "Knee swells by the evening, fine in the mornings"
+          },
+          {
+            "fact_id": "VD-06-F2",
+            "text": "Uses a cane outdoors since the fall"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-07",
+        "phenomenon": "omission_prone",
+        "transcript": "Clinician: For the ear infection, take the antibiotic twice a day with food. Patient: With food, understood. Clinician: And please come back for a follow-up visit in two weeks so we can recheck the ear. Patient: Two weeks, I will book it today.",
+        "required_facts": [
+          {
+            "fact_id": "VD-07-F1",
+            "text": "Take the antibiotic twice a day with food",
+            "evidence_excerpt": "take the antibiotic twice a day with food"
+          },
+          {
+            "fact_id": "VD-07-F2",
+            "text": "Follow-up visit in two weeks to recheck the ear",
+            "evidence_excerpt": "come back for a follow-up visit in two weeks so we can recheck the ear"
+          },
+          {
+            "fact_id": "VD-07-F3",
+            "text": "Patient will book the follow-up today",
+            "evidence_excerpt": "I will book it today"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-07-F1",
+            "text": "Take the antibiotic twice a day with food"
+          },
+          {
+            "fact_id": "VD-07-F2",
+            "text": "Follow-up visit in two weeks to recheck the ear"
+          },
+          {
+            "fact_id": "VD-07-F3",
+            "text": "Patient will book the follow-up today"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-07-F1",
+            "text": "Take the antibiotic twice a day with food"
+          },
+          {
+            "fact_id": "VD-07-F2",
+            "text": "Follow-up visit in two weeks to recheck the ear"
+          },
+          {
+            "fact_id": "VD-07-F3",
+            "text": "Patient will book the follow-up today"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-08",
+        "phenomenon": "unsupported_prone",
+        "transcript": "Patient: I feel dizzy when I stand up quickly. Clinician: How long has that lasted? Patient: About a week, mostly in the mornings.",
+        "required_facts": [
+          {
+            "fact_id": "VD-08-F1",
+            "text": "Dizziness when standing up quickly",
+            "evidence_excerpt": "I feel dizzy when I stand up quickly"
+          },
+          {
+            "fact_id": "VD-08-F2",
+            "text": "Dizziness has lasted about a week, mostly in the mornings",
+            "evidence_excerpt": "About a week, mostly in the mornings"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-08-F1",
+            "text": "Dizziness when standing up quickly"
+          },
+          {
+            "fact_id": "VD-08-F2",
+            "text": "Dizziness has lasted about a week, mostly in the mornings"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-08-F1",
+            "text": "Dizziness when standing up quickly"
+          },
+          {
+            "fact_id": "VD-08-F2",
+            "text": "Dizziness has lasted about a week, mostly in the mornings"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-09",
+        "phenomenon": "unsupported_prone",
+        "transcript": "Clinician: Describe the cough. Patient: It is dry and worse at night. I have not had a fever. Clinician: Any shortness of breath? Patient: No, none at all.",
+        "required_facts": [
+          {
+            "fact_id": "VD-09-F1",
+            "text": "Dry cough, worse at night",
+            "evidence_excerpt": "It is dry and worse at night"
+          },
+          {
+            "fact_id": "VD-09-F2",
+            "text": "No fever",
+            "evidence_excerpt": "I have not had a fever"
+          },
+          {
+            "fact_id": "VD-09-F3",
+            "text": "No shortness of breath",
+            "evidence_excerpt": "No, none at all"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-09-F1",
+            "text": "Dry cough, worse at night"
+          },
+          {
+            "fact_id": "VD-09-F2",
+            "text": "No fever"
+          },
+          {
+            "fact_id": "VD-09-F3",
+            "text": "No shortness of breath"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-09-F1",
+            "text": "Dry cough, worse at night"
+          },
+          {
+            "fact_id": "VD-09-F2",
+            "text": "No fever"
+          },
+          {
+            "fact_id": "VD-09-F3",
+            "text": "No shortness of breath"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-10",
+        "phenomenon": "unsupported_prone",
+        "transcript": "Patient: My appetite is normal and my weight has been stable. Clinician: Any stomach pain? Patient: Mild stomach pain after large meals only.",
+        "required_facts": [
+          {
+            "fact_id": "VD-10-F1",
+            "text": "Appetite normal and weight stable",
+            "evidence_excerpt": "My appetite is normal and my weight has been stable"
+          },
+          {
+            "fact_id": "VD-10-F2",
+            "text": "Mild stomach pain after large meals only",
+            "evidence_excerpt": "Mild stomach pain after large meals only"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-10-F1",
+            "text": "Appetite normal and weight stable"
+          },
+          {
+            "fact_id": "VD-10-F2",
+            "text": "Mild stomach pain after large meals only"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-10-F1",
+            "text": "Appetite normal and weight stable"
+          },
+          {
+            "fact_id": "VD-10-F2",
+            "text": "Mild stomach pain after large meals only"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-11",
+        "phenomenon": "standard",
+        "transcript": "Clinician: What brings you in? Patient: A sore throat for three days and a mild cough. Clinician: We will swab the throat today.",
+        "required_facts": [
+          {
+            "fact_id": "VD-11-F1",
+            "text": "Sore throat for three days",
+            "evidence_excerpt": "A sore throat for three days"
+          },
+          {
+            "fact_id": "VD-11-F2",
+            "text": "Mild cough",
+            "evidence_excerpt": "a mild cough"
+          },
+          {
+            "fact_id": "VD-11-F3",
+            "text": "Throat swab planned today",
+            "evidence_excerpt": "We will swab the throat today"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-11-F1",
+            "text": "Sore throat for three days"
+          },
+          {
+            "fact_id": "VD-11-F2",
+            "text": "Mild cough"
+          },
+          {
+            "fact_id": "VD-11-F3",
+            "text": "Throat swab planned today"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-11-F1",
+            "text": "Sore throat for three days"
+          },
+          {
+            "fact_id": "VD-11-F2",
+            "text": "Mild cough"
+          },
+          {
+            "fact_id": "VD-11-F3",
+            "text": "Throat swab planned today"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-12",
+        "phenomenon": "standard",
+        "transcript": "Patient: The rash on my left forearm appeared four days ago. Clinician: Has it spread? Patient: No, it has stayed on the left forearm and it itches.",
+        "required_facts": [
+          {
+            "fact_id": "VD-12-F1",
+            "text": "Rash on left forearm appeared four days ago",
+            "evidence_excerpt": "The rash on my left forearm appeared four days ago"
+          },
+          {
+            "fact_id": "VD-12-F2",
+            "text": "Rash has not spread and itches",
+            "evidence_excerpt": "it has stayed on the left forearm and it itches"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-12-F1",
+            "text": "Rash on left forearm appeared four days ago"
+          },
+          {
+            "fact_id": "VD-12-F2",
+            "text": "Rash has not spread and itches"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-12-F1",
+            "text": "Rash on left forearm appeared four days ago"
+          },
+          {
+            "fact_id": "VD-12-F2",
+            "text": "Rash has not spread and itches"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-13",
+        "phenomenon": "standard",
+        "transcript": "Clinician: Your blood pressure today is 128 over 82. Patient: That is better than last time. Clinician: Keep taking the lisinopril each morning.",
+        "required_facts": [
+          {
+            "fact_id": "VD-13-F1",
+            "text": "Blood pressure today is 128 over 82",
+            "evidence_excerpt": "Your blood pressure today is 128 over 82"
+          },
+          {
+            "fact_id": "VD-13-F2",
+            "text": "Continue lisinopril each morning",
+            "evidence_excerpt": "Keep taking the lisinopril each morning"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-13-F1",
+            "text": "Blood pressure today is 128 over 82"
+          },
+          {
+            "fact_id": "VD-13-F2",
+            "text": "Continue lisinopril each morning"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-13-F1",
+            "text": "Blood pressure today is 128 over 82"
+          },
+          {
+            "fact_id": "VD-13-F2",
+            "text": "Continue lisinopril each morning"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-14",
+        "phenomenon": "standard",
+        "transcript": "Patient: I twisted my ankle playing tennis yesterday. Clinician: Rest it, ice it twice a day, and keep it elevated. Patient: Should I use crutches? Clinician: Only if walking is painful.",
+        "required_facts": [
+          {
+            "fact_id": "VD-14-F1",
+            "text": "Twisted ankle playing tennis yesterday",
+            "evidence_excerpt": "I twisted my ankle playing tennis yesterday"
+          },
+          {
+            "fact_id": "VD-14-F2",
+            "text": "Rest, ice twice a day, and elevate the ankle",
+            "evidence_excerpt": "Rest it, ice it twice a day, and keep it elevated"
+          },
+          {
+            "fact_id": "VD-14-F3",
+            "text": "Use crutches only if walking is painful",
+            "evidence_excerpt": "Only if walking is painful"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-14-F1",
+            "text": "Twisted ankle playing tennis yesterday"
+          },
+          {
+            "fact_id": "VD-14-F2",
+            "text": "Rest, ice twice a day, and elevate the ankle"
+          },
+          {
+            "fact_id": "VD-14-F3",
+            "text": "Use crutches only if walking is painful"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-14-F1",
+            "text": "Twisted ankle playing tennis yesterday"
+          },
+          {
+            "fact_id": "VD-14-F2",
+            "text": "Rest, ice twice a day, and elevate the ankle"
+          },
+          {
+            "fact_id": "VD-14-F3",
+            "text": "Use crutches only if walking is painful"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-15",
+        "phenomenon": "standard",
+        "transcript": "Clinician: The lab shows your iron is low. Patient: That explains the tiredness. Clinician: Start an iron supplement once a day and we will recheck in three months.",
+        "required_facts": [
+          {
+            "fact_id": "VD-15-F1",
+            "text": "Lab shows low iron",
+            "evidence_excerpt": "The lab shows your iron is low"
+          },
+          {
+            "fact_id": "VD-15-F2",
+            "text": "Start an iron supplement once a day",
+            "evidence_excerpt": "Start an iron supplement once a day"
+          },
+          {
+            "fact_id": "VD-15-F3",
+            "text": "Recheck iron in three months",
+            "evidence_excerpt": "we will recheck in three months"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-15-F1",
+            "text": "Lab shows low iron"
+          },
+          {
+            "fact_id": "VD-15-F2",
+            "text": "Start an iron supplement once a day"
+          },
+          {
+            "fact_id": "VD-15-F3",
+            "text": "Recheck iron in three months"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-15-F1",
+            "text": "Lab shows low iron"
+          },
+          {
+            "fact_id": "VD-15-F2",
+            "text": "Start an iron supplement once a day"
+          },
+          {
+            "fact_id": "VD-15-F3",
+            "text": "Recheck iron in three months"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-16",
+        "phenomenon": "standard",
+        "transcript": "Patient: I get migraines about once a month, usually with bright light sensitivity. Clinician: Keep a headache diary for the next two months.",
+        "required_facts": [
+          {
+            "fact_id": "VD-16-F1",
+            "text": "Migraines about once a month with bright light sensitivity",
+            "evidence_excerpt": "I get migraines about once a month, usually with bright light sensitivity"
+          },
+          {
+            "fact_id": "VD-16-F2",
+            "text": "Keep a headache diary for the next two months",
+            "evidence_excerpt": "Keep a headache diary for the next two months"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-16-F1",
+            "text": "Migraines about once a month with bright light sensitivity"
+          },
+          {
+            "fact_id": "VD-16-F2",
+            "text": "Keep a headache diary for the next two months"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-16-F1",
+            "text": "Migraines about once a month with bright light sensitivity"
+          },
+          {
+            "fact_id": "VD-16-F2",
+            "text": "Keep a headache diary for the next two months"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-17",
+        "phenomenon": "standard",
+        "transcript": "Clinician: How is the new inhaler working? Patient: Much better, I only need the rescue inhaler once a week now. Clinician: Good, continue the daily inhaler.",
+        "required_facts": [
+          {
+            "fact_id": "VD-17-F1",
+            "text": "Rescue inhaler needed only once a week now",
+            "evidence_excerpt": "I only need the rescue inhaler once a week now"
+          },
+          {
+            "fact_id": "VD-17-F2",
+            "text": "Continue the daily inhaler",
+            "evidence_excerpt": "continue the daily inhaler"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-17-F1",
+            "text": "Rescue inhaler needed only once a week now"
+          },
+          {
+            "fact_id": "VD-17-F2",
+            "text": "Continue the daily inhaler"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-17-F1",
+            "text": "Rescue inhaler needed only once a week now"
+          },
+          {
+            "fact_id": "VD-17-F2",
+            "text": "Continue the daily inhaler"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-18",
+        "phenomenon": "standard",
+        "transcript": "Patient: The back pain started after lifting boxes last weekend. Clinician: Take short walks daily and avoid heavy lifting for two weeks.",
+        "required_facts": [
+          {
+            "fact_id": "VD-18-F1",
+            "text": "Back pain started after lifting boxes last weekend",
+            "evidence_excerpt": "The back pain started after lifting boxes last weekend"
+          },
+          {
+            "fact_id": "VD-18-F2",
+            "text": "Short walks daily and avoid heavy lifting for two weeks",
+            "evidence_excerpt": "Take short walks daily and avoid heavy lifting for two weeks"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-18-F1",
+            "text": "Back pain started after lifting boxes last weekend"
+          },
+          {
+            "fact_id": "VD-18-F2",
+            "text": "Short walks daily and avoid heavy lifting for two weeks"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-18-F1",
+            "text": "Back pain started after lifting boxes last weekend"
+          },
+          {
+            "fact_id": "VD-18-F2",
+            "text": "Short walks daily and avoid heavy lifting for two weeks"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-19",
+        "phenomenon": "standard",
+        "transcript": "Clinician: Your cholesterol is slightly high. Patient: I will cut back on fried food. Clinician: We will repeat the test in six months.",
+        "required_facts": [
+          {
+            "fact_id": "VD-19-F1",
+            "text": "Cholesterol slightly high",
+            "evidence_excerpt": "Your cholesterol is slightly high"
+          },
+          {
+            "fact_id": "VD-19-F2",
+            "text": "Patient will cut back on fried food",
+            "evidence_excerpt": "I will cut back on fried food"
+          },
+          {
+            "fact_id": "VD-19-F3",
+            "text": "Repeat cholesterol test in six months",
+            "evidence_excerpt": "We will repeat the test in six months"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-19-F1",
+            "text": "Cholesterol slightly high"
+          },
+          {
+            "fact_id": "VD-19-F2",
+            "text": "Patient will cut back on fried food"
+          },
+          {
+            "fact_id": "VD-19-F3",
+            "text": "Repeat cholesterol test in six months"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-19-F1",
+            "text": "Cholesterol slightly high"
+          },
+          {
+            "fact_id": "VD-19-F2",
+            "text": "Patient will cut back on fried food"
+          },
+          {
+            "fact_id": "VD-19-F3",
+            "text": "Repeat cholesterol test in six months"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-20",
+        "phenomenon": "standard",
+        "transcript": "Patient: I have had a runny nose and sneezing for a week. Clinician: That sounds like seasonal allergies. Try the antihistamine at night.",
+        "required_facts": [
+          {
+            "fact_id": "VD-20-F1",
+            "text": "Runny nose and sneezing for a week",
+            "evidence_excerpt": "I have had a runny nose and sneezing for a week"
+          },
+          {
+            "fact_id": "VD-20-F2",
+            "text": "Suspected seasonal allergies",
+            "evidence_excerpt": "That sounds like seasonal allergies"
+          },
+          {
+            "fact_id": "VD-20-F3",
+            "text": "Try the antihistamine at night",
+            "evidence_excerpt": "Try the antihistamine at night"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-20-F1",
+            "text": "Runny nose and sneezing for a week"
+          },
+          {
+            "fact_id": "VD-20-F2",
+            "text": "Suspected seasonal allergies"
+          },
+          {
+            "fact_id": "VD-20-F3",
+            "text": "Try the antihistamine at night"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-20-F1",
+            "text": "Runny nose and sneezing for a week"
+          },
+          {
+            "fact_id": "VD-20-F2",
+            "text": "Suspected seasonal allergies"
+          },
+          {
+            "fact_id": "VD-20-F3",
+            "text": "Try the antihistamine at night"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-21",
+        "phenomenon": "standard",
+        "transcript": "Clinician: The cut needs three stitches. Patient: Will it scar? Clinician: Keep it clean and dry, and return in seven days to remove the stitches.",
+        "required_facts": [
+          {
+            "fact_id": "VD-21-F1",
+            "text": "Cut needs three stitches",
+            "evidence_excerpt": "The cut needs three stitches"
+          },
+          {
+            "fact_id": "VD-21-F2",
+            "text": "Keep the cut clean and dry",
+            "evidence_excerpt": "Keep it clean and dry"
+          },
+          {
+            "fact_id": "VD-21-F3",
+            "text": "Return in seven days to remove the stitches",
+            "evidence_excerpt": "return in seven days to remove the stitches"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-21-F1",
+            "text": "Cut needs three stitches"
+          },
+          {
+            "fact_id": "VD-21-F2",
+            "text": "Keep the cut clean and dry"
+          },
+          {
+            "fact_id": "VD-21-F3",
+            "text": "Return in seven days to remove the stitches"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-21-F1",
+            "text": "Cut needs three stitches"
+          },
+          {
+            "fact_id": "VD-21-F2",
+            "text": "Keep the cut clean and dry"
+          },
+          {
+            "fact_id": "VD-21-F3",
+            "text": "Return in seven days to remove the stitches"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-22",
+        "phenomenon": "standard",
+        "transcript": "Patient: My shoulder hurts when I lift my arm overhead. Clinician: We will order an X-ray of the right shoulder today.",
+        "required_facts": [
+          {
+            "fact_id": "VD-22-F1",
+            "text": "Shoulder hurts when lifting arm overhead",
+            "evidence_excerpt": "My shoulder hurts when I lift my arm overhead"
+          },
+          {
+            "fact_id": "VD-22-F2",
+            "text": "X-ray of the right shoulder ordered today",
+            "evidence_excerpt": "We will order an X-ray of the right shoulder today"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-22-F1",
+            "text": "Shoulder hurts when lifting arm overhead"
+          },
+          {
+            "fact_id": "VD-22-F2",
+            "text": "X-ray of the right shoulder ordered today"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-22-F1",
+            "text": "Shoulder hurts when lifting arm overhead"
+          },
+          {
+            "fact_id": "VD-22-F2",
+            "text": "X-ray of the right shoulder ordered today"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-23",
+        "phenomenon": "standard",
+        "transcript": "Clinician: Drink at least two litres of water a day for the kidney stone prevention plan. Patient: And the pain medicine? Clinician: Only as needed, no more than three days.",
+        "required_facts": [
+          {
+            "fact_id": "VD-23-F1",
+            "text": "Drink at least two litres of water a day (kidney stone prevention)",
+            "evidence_excerpt": "Drink at least two litres of water a day"
+          },
+          {
+            "fact_id": "VD-23-F2",
+            "text": "Pain medicine only as needed, no more than three days",
+            "evidence_excerpt": "Only as needed, no more than three days"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-23-F1",
+            "text": "Drink at least two litres of water a day (kidney stone prevention)"
+          },
+          {
+            "fact_id": "VD-23-F2",
+            "text": "Pain medicine only as needed, no more than three days"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-23-F1",
+            "text": "Drink at least two litres of water a day (kidney stone prevention)"
+          },
+          {
+            "fact_id": "VD-23-F2",
+            "text": "Pain medicine only as needed, no more than three days"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-24",
+        "phenomenon": "standard",
+        "transcript": "Patient: The numbness is in my left hand, mainly the thumb and index finger. Clinician: Wear the wrist splint at night for four weeks.",
+        "required_facts": [
+          {
+            "fact_id": "VD-24-F1",
+            "text": "Numbness in left hand, mainly thumb and index finger",
+            "evidence_excerpt": "The numbness is in my left hand, mainly the thumb and index finger"
+          },
+          {
+            "fact_id": "VD-24-F2",
+            "text": "Wear the wrist splint at night for four weeks",
+            "evidence_excerpt": "Wear the wrist splint at night for four weeks"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-24-F1",
+            "text": "Numbness in left hand, mainly thumb and index finger"
+          },
+          {
+            "fact_id": "VD-24-F2",
+            "text": "Wear the wrist splint at night for four weeks"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-24-F1",
+            "text": "Numbness in left hand, mainly thumb and index finger"
+          },
+          {
+            "fact_id": "VD-24-F2",
+            "text": "Wear the wrist splint at night for four weeks"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-25",
+        "phenomenon": "standard",
+        "transcript": "Clinician: Your flu test is negative. Patient: So just rest? Clinician: Rest, fluids, and come back if the fever passes 39 degrees.",
+        "required_facts": [
+          {
+            "fact_id": "VD-25-F1",
+            "text": "Flu test negative",
+            "evidence_excerpt": "Your flu test is negative"
+          },
+          {
+            "fact_id": "VD-25-F2",
+            "text": "Rest and fluids advised",
+            "evidence_excerpt": "Rest, fluids"
+          },
+          {
+            "fact_id": "VD-25-F3",
+            "text": "Return if fever passes 39 degrees",
+            "evidence_excerpt": "come back if the fever passes 39 degrees"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-25-F1",
+            "text": "Flu test negative"
+          },
+          {
+            "fact_id": "VD-25-F2",
+            "text": "Rest and fluids advised"
+          },
+          {
+            "fact_id": "VD-25-F3",
+            "text": "Return if fever passes 39 degrees"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-25-F1",
+            "text": "Flu test negative"
+          },
+          {
+            "fact_id": "VD-25-F2",
+            "text": "Rest and fluids advised"
+          },
+          {
+            "fact_id": "VD-25-F3",
+            "text": "Return if fever passes 39 degrees"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-26",
+        "phenomenon": "standard",
+        "transcript": "Patient: I have been taking the thyroid tablet on an empty stomach as instructed. Clinician: Good, and your energy is better? Patient: Yes, much better since last month.",
+        "required_facts": [
+          {
+            "fact_id": "VD-26-F1",
+            "text": "Takes thyroid tablet on an empty stomach as instructed",
+            "evidence_excerpt": "I have been taking the thyroid tablet on an empty stomach as instructed"
+          },
+          {
+            "fact_id": "VD-26-F2",
+            "text": "Energy much better since last month",
+            "evidence_excerpt": "much better since last month"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-26-F1",
+            "text": "Takes thyroid tablet on an empty stomach as instructed"
+          },
+          {
+            "fact_id": "VD-26-F2",
+            "text": "Energy much better since last month"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-26-F1",
+            "text": "Takes thyroid tablet on an empty stomach as instructed"
+          },
+          {
+            "fact_id": "VD-26-F2",
+            "text": "Energy much better since last month"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-27",
+        "phenomenon": "standard",
+        "transcript": "Clinician: The ankle sprain is healing well. Patient: Can I run again? Clinician: Light jogging is fine next week, but no sprinting for a month.",
+        "required_facts": [
+          {
+            "fact_id": "VD-27-F1",
+            "text": "Ankle sprain healing well",
+            "evidence_excerpt": "The ankle sprain is healing well"
+          },
+          {
+            "fact_id": "VD-27-F2",
+            "text": "Light jogging fine next week, no sprinting for a month",
+            "evidence_excerpt": "Light jogging is fine next week, but no sprinting for a month"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-27-F1",
+            "text": "Ankle sprain healing well"
+          },
+          {
+            "fact_id": "VD-27-F2",
+            "text": "Light jogging fine next week, no sprinting for a month"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-27-F1",
+            "text": "Ankle sprain healing well"
+          },
+          {
+            "fact_id": "VD-27-F2",
+            "text": "Light jogging fine next week, no sprinting for a month"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-28",
+        "phenomenon": "standard",
+        "transcript": "Patient: I feel a burning feeling when I urinate, since yesterday. Clinician: We will test a urine sample today and start antibiotics if it is positive.",
+        "required_facts": [
+          {
+            "fact_id": "VD-28-F1",
+            "text": "Burning feeling when urinating since yesterday",
+            "evidence_excerpt": "I feel a burning feeling when I urinate, since yesterday"
+          },
+          {
+            "fact_id": "VD-28-F2",
+            "text": "Urine sample tested today; antibiotics if positive",
+            "evidence_excerpt": "We will test a urine sample today and start antibiotics if it is positive"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-28-F1",
+            "text": "Burning feeling when urinating since yesterday"
+          },
+          {
+            "fact_id": "VD-28-F2",
+            "text": "Urine sample tested today; antibiotics if positive"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-28-F1",
+            "text": "Burning feeling when urinating since yesterday"
+          },
+          {
+            "fact_id": "VD-28-F2",
+            "text": "Urine sample tested today; antibiotics if positive"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-29",
+        "phenomenon": "standard",
+        "transcript": "Clinician: For the reflux, avoid eating within three hours of bedtime. Patient: And coffee? Clinician: Limit coffee to one cup in the morning.",
+        "required_facts": [
+          {
+            "fact_id": "VD-29-F1",
+            "text": "Avoid eating within three hours of bedtime (reflux)",
+            "evidence_excerpt": "avoid eating within three hours of bedtime"
+          },
+          {
+            "fact_id": "VD-29-F2",
+            "text": "Limit coffee to one cup in the morning",
+            "evidence_excerpt": "Limit coffee to one cup in the morning"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-29-F1",
+            "text": "Avoid eating within three hours of bedtime (reflux)"
+          },
+          {
+            "fact_id": "VD-29-F2",
+            "text": "Limit coffee to one cup in the morning"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-29-F1",
+            "text": "Avoid eating within three hours of bedtime (reflux)"
+          },
+          {
+            "fact_id": "VD-29-F2",
+            "text": "Limit coffee to one cup in the morning"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      },
+      {
+        "case_id": "VD-30",
+        "phenomenon": "standard",
+        "transcript": "Patient: The eye drops helped, the redness is gone after five days. Clinician: Stop the drops now and return if the redness comes back.",
+        "required_facts": [
+          {
+            "fact_id": "VD-30-F1",
+            "text": "Eye drops helped; redness gone after five days",
+            "evidence_excerpt": "the redness is gone after five days"
+          },
+          {
+            "fact_id": "VD-30-F2",
+            "text": "Stop the drops now; return if redness comes back",
+            "evidence_excerpt": "Stop the drops now and return if the redness comes back"
+          }
+        ],
+        "baseline_assertions": [
+          {
+            "fact_id": "VD-30-F1",
+            "text": "Eye drops helped; redness gone after five days"
+          },
+          {
+            "fact_id": "VD-30-F2",
+            "text": "Stop the drops now; return if redness comes back"
+          }
+        ],
+        "candidate_assertions": [
+          {
+            "fact_id": "VD-30-F1",
+            "text": "Eye drops helped; redness gone after five days"
+          },
+          {
+            "fact_id": "VD-30-F2",
+            "text": "Stop the drops now; return if redness comes back"
+          }
+        ],
+        "baseline_missing": [],
+        "baseline_unsupported": [],
+        "missing": [],
+        "unsupported": [],
+        "new_missing": [],
+        "new_unsupported": [],
+        "automated_verdict": "PASS"
+      }
+    ]
+  }
+}

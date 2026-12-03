@@ -89,6 +89,97 @@ export interface AuditEntry {
   detail: string;
 }
 
+export interface FactAssertion {
+  fact_id: string;
+  text: string;
+}
+
+export interface RequiredFact extends FactAssertion {
+  evidence_excerpt: string;
+}
+
+export interface PlatformFinding {
+  rubric_item: string;
+  fact_id: string;
+  text: string;
+  evidence_excerpt: string;
+  reason: string;
+}
+
+export interface PlatformCase {
+  case_id: string;
+  phenomenon: string;
+  transcript: string;
+  required_facts: RequiredFact[];
+  baseline_assertions: FactAssertion[];
+  candidate_assertions: FactAssertion[];
+  baseline_missing: RequiredFact[];
+  baseline_unsupported: FactAssertion[];
+  missing: RequiredFact[];
+  unsupported: FactAssertion[];
+  new_missing: PlatformFinding[];
+  new_unsupported: PlatformFinding[];
+  automated_verdict: string;
+}
+
+export interface PlatformRun {
+  run_id: string;
+  dataset_id: string;
+  dataset_version: string;
+  dataset_hash: string;
+  rubric_version: string;
+  scorer_version: string;
+  baseline_id: string;
+  candidate_id: string;
+  gate: string;
+  aggregate: {
+    cases: number;
+    baseline_missing: number;
+    baseline_unsupported: number;
+    candidate_missing: number;
+    candidate_unsupported: number;
+    new_missing: number;
+    new_unsupported: number;
+    cases_with_regression: number;
+  };
+  cases: PlatformCase[];
+}
+
+export interface PlatformRuns {
+  failing: PlatformRun;
+  corrected: PlatformRun;
+}
+
+export interface PlatformLeaderboardRow {
+  rank: number;
+  run_id: string;
+  candidate_id: string;
+  baseline_id: string;
+  dataset_id: string;
+  dataset_version: string;
+  dataset_hash: string;
+  rubric_version: string;
+  scorer_version: string;
+  gate: string;
+  new_missing: number;
+  new_unsupported: number;
+  candidate_missing: number;
+  candidate_unsupported: number;
+  cases: number;
+  cases_with_regression: number;
+}
+
+export interface PlatformReview {
+  review_id: string;
+  run_id: string;
+  candidate_id: string;
+  case_id: string;
+  verdict: string;
+  reason: string;
+  reviewer: string;
+  automated_verdict: string;
+}
+
 // Static-demo fallback: GitHub Pages serves no backend, so a GET falls
 // back to the frozen snapshot captured from the real API
 // (frontend/public/snapshot/*.json). POSTs never run against the
@@ -107,6 +198,9 @@ const SNAPSHOT: Record<string, string> = {
   "/api/cases": "cases",
   "/api/eval": "eval",
   "/api/audit": "audit",
+  "/api/platform/runs": "platform_runs",
+  "/api/platform/leaderboard": "platform_leaderboard",
+  "/api/platform/reviews": "platform_reviews",
 };
 
 async function get<T>(path: string): Promise<T> {
@@ -119,7 +213,7 @@ async function get<T>(path: string): Promise<T> {
   if (response !== null && response.ok) {
     return response.json() as Promise<T>;
   }
-  const name = SNAPSHOT[path];
+  const name = SNAPSHOT[path.split("?")[0]];
   if (name) {
     const snapshot = await fetch(`${import.meta.env.BASE_URL}snapshot/${name}.json`);
     if (snapshot.ok) {
@@ -159,4 +253,16 @@ export const api = {
   intake: (body: { request_text: string; requester_id: string; scenario_id: string }) =>
     post<CaseSummary>("/api/intake", body),
   publish: (id: string) => post<CaseSummary>(`/api/cases/${id}/publish`),
+  platformRuns: () => get<PlatformRuns>("/api/platform/runs"),
+  platformLeaderboard: () => get<PlatformLeaderboardRow[]>("/api/platform/leaderboard"),
+  platformReviews: () => get<PlatformReview[]>("/api/platform/reviews"),
+  submitReview: (body: {
+    run_id: string;
+    candidate_id: string;
+    case_id: string;
+    verdict: string;
+    reason: string;
+    reviewer: string;
+    automated_verdict: string;
+  }) => post<PlatformReview>("/api/platform/reviews", body),
 };

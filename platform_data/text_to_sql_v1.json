@@ -1,0 +1,98 @@
+{
+  "dataset_id": "text-to-sql-mini",
+  "version": "1.0.0",
+  "synthetic": true,
+  "description": "Synthetic mini benchmark: 5 text-to-SQL cases reusing the visit-notes registry/scorer shape.",
+  "cases": [
+    {
+      "id": "TS-01",
+      "phenomenon": "text_to_sql",
+      "transcript": "How many orders were placed last month? Schema: orders(order_id, customer_id, total, created_at).",
+      "required_facts": [
+        {
+          "fact_id": "TS-01-F1",
+          "text": "Query reads the orders table",
+          "evidence_excerpt": "orders(order_id, customer_id, total, created_at)"
+        },
+        {
+          "fact_id": "TS-01-F2",
+          "text": "Query counts orders",
+          "evidence_excerpt": "How many orders"
+        }
+      ]
+    },
+    {
+      "id": "TS-02",
+      "phenomenon": "text_to_sql",
+      "transcript": "List the names of customers in Berlin. Schema: customers(customer_id, name, city).",
+      "required_facts": [
+        {
+          "fact_id": "TS-02-F1",
+          "text": "Query reads the customers table",
+          "evidence_excerpt": "customers(customer_id, name, city)"
+        },
+        {
+          "fact_id": "TS-02-F2",
+          "text": "Query filters on city Berlin",
+          "evidence_excerpt": "customers in Berlin"
+        }
+      ]
+    },
+    {
+      "id": "TS-03",
+      "phenomenon": "text_to_sql",
+      "transcript": "What is the total revenue per product category? Schema: sales(product_id, category, amount).",
+      "required_facts": [
+        {
+          "fact_id": "TS-03-F1",
+          "text": "Query reads the sales table",
+          "evidence_excerpt": "sales(product_id, category, amount)"
+        },
+        {
+          "fact_id": "TS-03-F2",
+          "text": "Query groups by category",
+          "evidence_excerpt": "per product category"
+        },
+        {
+          "fact_id": "TS-03-F3",
+          "text": "Query sums the amount column",
+          "evidence_excerpt": "total revenue"
+        }
+      ]
+    },
+    {
+      "id": "TS-04",
+      "phenomenon": "text_to_sql",
+      "transcript": "Show the five most recent signups. Schema: users(user_id, email, signed_up_at).",
+      "required_facts": [
+        {
+          "fact_id": "TS-04-F1",
+          "text": "Query reads the users table",
+          "evidence_excerpt": "users(user_id, email, signed_up_at)"
+        },
+        {
+          "fact_id": "TS-04-F2",
+          "text": "Query limits to five rows ordered by signup date",
+          "evidence_excerpt": "five most recent signups"
+        }
+      ]
+    },
+    {
+      "id": "TS-05",
+      "phenomenon": "text_to_sql",
+      "transcript": "Which employees earn more than 90000? Schema: employees(employee_id, name, salary, department).",
+      "required_facts": [
+        {
+          "fact_id": "TS-05-F1",
+          "text": "Query reads the employees table",
+          "evidence_excerpt": "employees(employee_id, name, salary, department)"
+        },
+        {
+          "fact_id": "TS-05-F2",
+          "text": "Query filters salary above 90000",
+          "evidence_excerpt": "earn more than 90000"
+        }
+      ]
+    }
+  ]
+}

@@ -24,3 +24,27 @@ jobs:
         run: python -m pytest -q
       - name: Frozen eval
         run: python eval/run_eval.py
+      - name: Platform gate rejects the failing candidate (expect exit 1)
+        run: |
+          if python -m checkpoint_eval.platform_cli compare \
+            --dataset platform_data/visit_notes_v1.json \
+            --baseline platform_data/fixtures/baseline.json \
+            --candidate platform_data/fixtures/candidate_failing.json \
+            --out /tmp/platform-report-failing.json; then
+            echo "ERROR: failing candidate unexpectedly passed the gate"
+            exit 1
+          else
+            code=$?
+            if [ "$code" -ne 1 ]; then
+              echo "ERROR: expected exit 1 (quality regression), got $code"
+              exit 1
+            fi
+            echo "failing candidate correctly rejected with exit 1"
+          fi
+      - name: Platform gate accepts the corrected candidate (expect exit 0)
+        run: |
+          python -m checkpoint_eval.platform_cli compare \
+            --dataset platform_data/visit_notes_v1.json \
+            --baseline platform_data/fixtures/baseline.json \
+            --candidate platform_data/fixtures/candidate_corrected.json \
+            --out /tmp/platform-report-corrected.json

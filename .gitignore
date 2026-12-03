@@ -8,3 +8,5 @@ frontend/dist/
 node_modules/
 .DS_Store
 *.egg-info/
+platform_data/reviews.local.json
+platform_data/reports/

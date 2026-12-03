@@ -7,11 +7,16 @@ import {
   type CaseSummary,
   type DraftReport,
   type EvalReport,
+  type PlatformCase,
+  type PlatformLeaderboardRow,
+  type PlatformReview,
+  type PlatformRuns,
   type RegressionRow,
   type Scenario,
 } from "./api";
 
-type View = "cases" | "scenarios" | "report" | "audit";
+type View = "cases" | "scenarios" | "report" | "audit" | "platform";
+type RunKey = "failing" | "corrected";
 
 const REQUESTERS = [
   { id: "REQ-01", name: "Priya Nair (Evals Lead)" },
@@ -39,6 +44,14 @@ export default function App() {
   const [question, setQuestion] = useState("");
   const [requester, setRequester] = useState("REQ-01");
   const [scenarioId, setScenarioId] = useState("SC-01");
+  const [platformRuns, setPlatformRuns] = useState<PlatformRuns | null>(null);
+  const [leaderboard, setLeaderboard] = useState<PlatformLeaderboardRow[]>([]);
+  const [runKey, setRunKey] = useState<RunKey>("failing");
+  const [platformCaseId, setPlatformCaseId] = useState<string>("VD-07");
+  const [reviews, setReviews] = useState<PlatformReview[]>([]);
+  const [reviewVerdict, setReviewVerdict] = useState("agree");
+  const [reviewReason, setReviewReason] = useState("");
+  const [reviewer, setReviewer] = useState("");
 
   const load = useCallback(async () => {
     try {
@@ -68,6 +81,55 @@ export default function App() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const loadPlatform = useCallback(async () => {
+    try {
+      const [runs, revs, board] = await Promise.all([
+        api.platformRuns(),
+        api.platformReviews(),
+        api.platformLeaderboard(),
+      ]);
+      setPlatformRuns(runs);
+      setReviews(revs);
+      setLeaderboard(board);
+      setDemoMode(isDemoMode());
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load platform data");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (view === "platform") {
+      void loadPlatform();
+    }
+  }, [view, loadPlatform]);
+
+  const activeRun = platformRuns ? platformRuns[runKey] : null;
+  const activeCase: PlatformCase | null =
+    activeRun?.cases.find((c) => c.case_id === platformCaseId) ?? null;
+  const caseReviews = reviews.filter(
+    (r) => activeRun && r.case_id === platformCaseId && r.candidate_id === activeRun.candidate_id,
+  );
+
+  async function submitReview() {
+    if (!activeRun || !activeCase) return;
+    try {
+      const saved = await api.submitReview({
+        run_id: activeRun.run_id,
+        candidate_id: activeRun.candidate_id,
+        case_id: activeCase.case_id,
+        verdict: reviewVerdict,
+        reason: reviewReason.trim(),
+        reviewer: reviewer.trim(),
+        automated_verdict: activeCase.automated_verdict,
+      });
+      setNotice(`Review ${saved.review_id} saved for ${saved.case_id} (${saved.verdict}).`);
+      setReviewReason("");
+      await loadPlatform();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Review save failed");
+    }
+  }
 
   async function submitIntake() {
     if (!question.trim()) {
@@ -171,6 +233,12 @@ export default function App() {
         </button>
         <button className={view === "audit" ? "tab active" : "tab"} onClick={() => setView("audit")}>
           Audit
+        </button>
+        <button
+          className={view === "platform" ? "tab active" : "tab"}
+          onClick={() => setView("platform")}
+        >
+          Platform review
         </button>
         <button className="tab refresh" onClick={() => void load()}>
           Refresh
@@ -431,6 +499,244 @@ export default function App() {
                 </>
               )}
             </>
+          )}
+        </section>
+      )}
+
+      {view === "platform" && (
+        <section>
+          <h2>Evaluation platform — visit-notes synthetic benchmark</h2>
+          <p className="muted">
+            Baseline vs candidate over a versioned dataset of 30 fictional visit-documentation
+            cases. The gate fails only on regressions that are new vs the baseline: a newly
+            missing required fact or a new unsupported assertion. Automated verdicts and human
+            reviews are shown separately.
+          </p>
+          <h3>Benchmark leaderboard</h3>
+          <p className="muted">
+            Ranked over the checked-in run reports: gate PASS before FAIL, then fewest new
+            missing + new unsupported, then fewest candidate missing + candidate unsupported,
+            then run ID.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Candidate</th>
+                <th>Dataset</th>
+                <th>Gate</th>
+                <th>New missing</th>
+                <th>New unsupported</th>
+                <th>Cases with regression</th>
+                <th>Run</th>
+              </tr>
+            </thead>
+            <tbody>
+              {leaderboard.map((row) => (
+                <tr key={row.run_id}>
+                  <td>{row.rank}</td>
+                  <td>{row.candidate_id}</td>
+                  <td>
+                    {row.dataset_id} v{row.dataset_version}
+                  </td>
+                  <td>{badge(row.gate)}</td>
+                  <td>{row.new_missing}</td>
+                  <td>{row.new_unsupported}</td>
+                  <td>
+                    {row.cases_with_regression} of {row.cases}
+                  </td>
+                  <td>{row.run_id}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="tabs">
+            {(["failing", "corrected"] as RunKey[]).map((key) => (
+              <button
+                key={key}
+                className={runKey === key ? "tab active" : "tab"}
+                onClick={() => setRunKey(key)}
+              >
+                {key === "failing" ? "Failing candidate" : "Corrected candidate"}
+                {platformRuns ? ` — gate ${platformRuns[key].gate}` : ""}
+              </button>
+            ))}
+          </div>
+          {activeRun && (
+            <>
+              <div className="cards">
+                <div className="card">
+                  <h3>Run {activeRun.run_id}</h3>
+                  <p>
+                    Gate: <strong>{activeRun.gate}</strong>
+                  </p>
+                  <p className="muted">
+                    {activeRun.baseline_id} vs {activeRun.candidate_id}
+                  </p>
+                </div>
+                <div className="card">
+                  <h3>Dataset</h3>
+                  <p>
+                    {activeRun.dataset_id} v{activeRun.dataset_version}
+                  </p>
+                  <p className="muted">Hash {activeRun.dataset_hash.slice(0, 12)}…</p>
+                </div>
+                <div className="card">
+                  <h3>Regressions (new vs baseline)</h3>
+                  <p>
+                    {activeRun.aggregate.new_missing} newly missing ·{" "}
+                    {activeRun.aggregate.new_unsupported} new unsupported
+                  </p>
+                  <p className="muted">
+                    {activeRun.aggregate.cases_with_regression} of {activeRun.aggregate.cases}{" "}
+                    cases regressed · rubric {activeRun.rubric_version} · scorer{" "}
+                    {activeRun.scorer_version}
+                  </p>
+                </div>
+              </div>
+              <h3>Cases — click a case to trace it to its source excerpt</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Case</th>
+                    <th>Phenomenon</th>
+                    <th>Automated verdict</th>
+                    <th>New missing</th>
+                    <th>New unsupported</th>
+                    <th>Human reviews</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {activeRun.cases.map((c) => (
+                    <tr
+                      key={c.case_id}
+                      className={c.automated_verdict === "FAIL" ? "drift" : undefined}
+                      onClick={() => setPlatformCaseId(c.case_id)}
+                    >
+                      <td>{c.case_id}</td>
+                      <td>{c.phenomenon}</td>
+                      <td>{c.automated_verdict}</td>
+                      <td>{c.new_missing.map((f) => f.fact_id).join(", ") || "—"}</td>
+                      <td>{c.new_unsupported.map((f) => f.fact_id).join(", ") || "—"}</td>
+                      <td>
+                        {
+                          reviews.filter(
+                            (r) =>
+                              r.case_id === c.case_id &&
+                              r.candidate_id === activeRun.candidate_id,
+                          ).length
+                        }
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+          {activeRun && activeCase && (
+            <div className="detail">
+              <h2>
+                {activeCase.case_id} — automated verdict: {activeCase.automated_verdict}
+              </h2>
+              <p>
+                <strong>Transcript (synthetic):</strong> {activeCase.transcript}
+              </p>
+              {[...activeCase.new_missing, ...activeCase.new_unsupported].map((f) => (
+                <div key={f.fact_id} className="finding">
+                  <p>
+                    <strong>Failed rubric item:</strong> {f.rubric_item} · <strong>Fact:</strong>{" "}
+                    {f.fact_id} — {f.text}
+                  </p>
+                  {f.evidence_excerpt && (
+                    <p>
+                      <strong>Source excerpt:</strong> <mark>{f.evidence_excerpt}</mark>
+                    </p>
+                  )}
+                  <p className="muted">{f.reason}</p>
+                </div>
+              ))}
+              {activeCase.new_missing.length + activeCase.new_unsupported.length === 0 && (
+                <p className="muted">No new regressions in this case vs the baseline.</p>
+              )}
+              <div className="compare">
+                <div>
+                  <h3>Baseline output ({activeRun.baseline_id})</h3>
+                  <ul>
+                    {activeCase.baseline_assertions.map((a) => (
+                      <li key={a.fact_id}>
+                        {a.fact_id} — {a.text}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3>Candidate output ({activeRun.candidate_id})</h3>
+                  <ul>
+                    {activeCase.candidate_assertions.map((a) => (
+                      <li key={a.fact_id}>
+                        {a.fact_id} — {a.text}
+                      </li>
+                    ))}
+                  </ul>
+                  {activeCase.missing.map((m) => (
+                    <p key={m.fact_id} className="muted">
+                      Missing: {m.fact_id} — {m.text}
+                    </p>
+                  ))}
+                  {activeCase.unsupported.map((u) => (
+                    <p key={u.fact_id} className="muted">
+                      Unsupported: {u.fact_id} — {u.text}
+                    </p>
+                  ))}
+                </div>
+              </div>
+              <h3>Human review (separate from the automated verdict)</h3>
+              {caseReviews.length === 0 && <p className="muted">No human review recorded yet.</p>}
+              {caseReviews.map((r) => (
+                <p key={r.review_id}>
+                  <strong>{r.review_id}</strong> — verdict: {r.verdict}
+                  {r.reviewer ? ` by ${r.reviewer}` : ""} · automated verdict at review time:{" "}
+                  {r.automated_verdict}
+                  {r.reason ? ` · reason: ${r.reason}` : ""}
+                </p>
+              ))}
+              <div className="intake">
+                <label>
+                  Your verdict
+                  <select value={reviewVerdict} onChange={(e) => setReviewVerdict(e.target.value)}>
+                    <option value="agree">Agree with automated verdict</option>
+                    <option value="disagree">Disagree with automated verdict</option>
+                    <option value="needs-follow-up">Needs follow-up</option>
+                  </select>
+                </label>
+                <label>
+                  Reviewer (optional)
+                  <input
+                    value={reviewer}
+                    onChange={(e) => setReviewer(e.target.value)}
+                    placeholder="Your name"
+                  />
+                </label>
+                <label>
+                  Reason (short)
+                  <input
+                    value={reviewReason}
+                    onChange={(e) => setReviewReason(e.target.value)}
+                    placeholder="Why do you agree or disagree?"
+                  />
+                </label>
+                <div className="actions">
+                  <button onClick={() => void submitReview()} disabled={demoMode}>
+                    Save review
+                  </button>
+                </div>
+                {demoMode && (
+                  <p className="muted">
+                    Reviews need the live API — start the FastAPI backend locally.
+                  </p>
+                )}
+              </div>
+            </div>
           )}
         </section>
       )}

@@ -1,0 +1,69 @@
+{
+  "model_id": "sql-baseline-v1",
+  "outputs": {
+    "TS-01": {
+      "assertions": [
+        {
+          "fact_id": "TS-01-F1",
+          "text": "Query reads the orders table"
+        },
+        {
+          "fact_id": "TS-01-F2",
+          "text": "Query counts orders"
+        }
+      ]
+    },
+    "TS-02": {
+      "assertions": [
+        {
+          "fact_id": "TS-02-F1",
+          "text": "Query reads the customers table"
+        },
+        {
+          "fact_id": "TS-02-F2",
+          "text": "Query filters on city Berlin"
+        }
+      ]
+    },
+    "TS-03": {
+      "assertions": [
+        {
+          "fact_id": "TS-03-F1",
+          "text": "Query reads the sales table"
+        },
+        {
+          "fact_id": "TS-03-F2",
+          "text": "Query groups by category"
+        },
+        {
+          "fact_id": "TS-03-F3",
+          "text": "Query sums the amount column"
+        }
+      ]
+    },
+    "TS-04": {
+      "assertions": [
+        {
+          "fact_id": "TS-04-F1",
+          "text": "Query reads the users table"
+        },
+        {
+          "fact_id": "TS-04-F2",
+          "text": "Query limits to five rows ordered by signup date"
+        }
+      ]
+    },
+    "TS-05": {
+      "assertions": [
+        {
+          "fact_id": "TS-05-F1",
+          "text": "Query reads the employees table"
+        },
+        {
+          "fact_id": "TS-05-F2",
+          "text": "Query filters salary above 90000"
+        }
+      ]
+    }
+  }
+}

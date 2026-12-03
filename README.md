@@ -124,6 +124,70 @@ FastMCP over stdio) wrapping the same functions the agent uses.
 customer: the eval plan, success criteria and kill criteria. It is a
 plan for a real deployment, not a report of one.
 
+## Evaluation platform (model/prompt version comparison)
+
+The repo also contains a reusable evaluation platform that compares a
+candidate against a baseline over a versioned dataset and answers: *did
+the candidate introduce a regression, and can a reviewer trace it to the
+exact case and source evidence?* Full design notes: `docs/platform.md`.
+
+The dataset is a **synthetic benchmark** — `platform_data/visit_notes_v1.json`,
+30 entirely fictional visit-documentation cases (`VD-01`…`VD-30`), each
+with a synthetic transcript, required facts, and a verbatim supporting
+excerpt per fact (including corrected-statement, omission-prone and
+unsupported-addition cases). The task is fidelity to the transcript only.
+The dataset is registered as `visit-notes` v`1.0.0` with a sha256 content
+hash; changed content requires a new version. Outputs are checked-in
+fixtures of structured fact assertions; the deterministic scorer reports
+missing facts and unsupported assertions separately, and the gate fails
+only on regressions that are new vs the baseline.
+
+```bash
+# 1+2. Run baseline vs the deliberately failing candidate — one command.
+#      The gate FAILS (exit 1) and names the planted omission:
+#      case VD-07, fact VD-07-F2, excerpt "come back for a follow-up
+#      visit in two weeks so we can recheck the ear" (plus one new
+#      unsupported assertion, VD-12-F99 in VD-12).
+.venv/bin/python -m checkpoint_eval.platform_cli compare \
+  --dataset platform_data/visit_notes_v1.json \
+  --baseline platform_data/fixtures/baseline.json \
+  --candidate platform_data/fixtures/candidate_failing.json \
+  --out platform_data/reports/report-failing.json
+
+# 5. Rerun the corrected candidate on the same dataset version — gate PASS (exit 0).
+.venv/bin/python -m checkpoint_eval.platform_cli compare \
+  --dataset platform_data/visit_notes_v1.json \
+  --baseline platform_data/fixtures/baseline.json \
+  --candidate platform_data/fixtures/candidate_corrected.json \
+  --out platform_data/reports/report-corrected.json
+
+# 6. Tests (existing suite + platform tests) and the frozen eval.
+.venv/bin/python -m pytest tests/ -q
+.venv/bin/python eval/run_eval.py
+```
+
+Exit codes: `0` = gate PASS, `1` = quality regression, `2` = invalid or
+incomplete run. The JSON reports above are the machine-readable record:
+dataset ID/version/hash, rubric + scorer versions, baseline/candidate
+IDs, per-case findings with evidence excerpts, and aggregate metrics —
+byte-identical on rerun.
+
+```bash
+# 3+4. Review screen: start the API + dashboard, open the
+#      "Platform review" tab, pick the failing run, click case VD-07 to
+#      trace the failure to its source excerpt, record a verdict +
+#      reason, and reopen the case to see the saved review (human
+#      verdicts are stored separately from automated verdicts).
+.venv/bin/uvicorn checkpoint_eval.api:app --reload   # http://localhost:8000
+cd frontend && npm install && npm run dev            # dashboard (Vite dev server)
+```
+
+Scorer limitations: matching is by exact `fact_id` over structured
+assertions — it does not judge paraphrases or free-form notes (see
+`docs/platform.md`). A 5-case Text-to-SQL mini dataset
+(`platform_data/text_to_sql_v1.json`) reuses the same registry, scorer
+and runner as a second workload.
+
 ## Run it
 
 ```bash

@@ -27,6 +27,9 @@ ENDPOINTS = {
     "cases": "/api/cases",
     "eval": "/api/eval",
     "audit": "/api/audit",
+    "platform_runs": "/api/platform/runs",
+    "platform_leaderboard": "/api/platform/leaderboard",
+    "platform_reviews": "/api/platform/reviews",
 }
 
 
