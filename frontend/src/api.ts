@@ -169,6 +169,59 @@ export interface PlatformLeaderboardRow {
   cases_with_regression: number;
 }
 
+export interface AssistantClaim {
+  text: string;
+  cited: string[];
+  verdict: string;
+  overlap: number;
+  reason: string;
+}
+
+export interface AssistantCase {
+  case_id: string;
+  category: string;
+  question: string;
+  answer: string;
+  sources: Array<{ source_id: string; title: string; text: string }>;
+  judge_label: string;
+  judge_features: { citation_coverage: number; question_overlap: number };
+  human_ratings: Record<string, string>;
+  human_gold: string;
+  adjudication_rule: string;
+  agree: boolean;
+  groundedness: number;
+  claims: AssistantClaim[];
+}
+
+export interface AssistantAlignmentRow {
+  case_id: string;
+  category: string;
+  judge_label: string;
+  human_gold: string;
+  adjudication_rule: string;
+  agree: boolean;
+}
+
+export interface AssistantQuality {
+  alignment: {
+    judge: string;
+    cases: number;
+    agreed: number;
+    exact_agreement_pct: number;
+    cohens_kappa: number;
+    disagreements: AssistantAlignmentRow[];
+    rater_disagreements: Array<{ case_id: string; adjudication_rule: string }>;
+  };
+  groundedness: {
+    cases: number;
+    claims: number;
+    verdict_counts: Record<string, number>;
+    supported_share: number;
+    mean_case_groundedness: number;
+  };
+  cases: AssistantCase[];
+}
+
 export interface PlatformReview {
   review_id: string;
   run_id: string;
@@ -201,6 +254,7 @@ const SNAPSHOT: Record<string, string> = {
   "/api/platform/runs": "platform_runs",
   "/api/platform/leaderboard": "platform_leaderboard",
   "/api/platform/reviews": "platform_reviews",
+  "/api/assistant-quality": "assistant_quality",
 };
 
 async function get<T>(path: string): Promise<T> {
@@ -253,6 +307,7 @@ export const api = {
   intake: (body: { request_text: string; requester_id: string; scenario_id: string }) =>
     post<CaseSummary>("/api/intake", body),
   publish: (id: string) => post<CaseSummary>(`/api/cases/${id}/publish`),
+  assistantQuality: () => get<AssistantQuality>("/api/assistant-quality"),
   platformRuns: () => get<PlatformRuns>("/api/platform/runs"),
   platformLeaderboard: () => get<PlatformLeaderboardRow[]>("/api/platform/leaderboard"),
   platformReviews: () => get<PlatformReview[]>("/api/platform/reviews"),

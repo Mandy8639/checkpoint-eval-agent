@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import {
   api,
   isDemoMode,
+  type AssistantCase,
+  type AssistantQuality,
   type AuditEntry,
   type Calibration,
   type CaseSummary,
@@ -15,7 +17,7 @@ import {
   type Scenario,
 } from "./api";
 
-type View = "cases" | "scenarios" | "report" | "audit" | "platform";
+type View = "cases" | "scenarios" | "report" | "audit" | "platform" | "assistant";
 type RunKey = "failing" | "corrected";
 
 const REQUESTERS = [
@@ -52,10 +54,12 @@ export default function App() {
   const [reviewVerdict, setReviewVerdict] = useState("agree");
   const [reviewReason, setReviewReason] = useState("");
   const [reviewer, setReviewer] = useState("");
+  const [assistant, setAssistant] = useState<AssistantQuality | null>(null);
+  const [aqCaseId, setAqCaseId] = useState<string>("AQ-05");
 
   const load = useCallback(async () => {
     try {
-      const [c, s, r, cal, rep, ev, au] = await Promise.all([
+      const [c, s, r, cal, rep, ev, au, aq] = await Promise.all([
         api.cases(),
         api.scenarios(),
         api.regressions(),
@@ -63,6 +67,7 @@ export default function App() {
         api.report(),
         api.evalReport(),
         api.audit(),
+        api.assistantQuality(),
       ]);
       setCases(c);
       setScenarios(s);
@@ -71,6 +76,7 @@ export default function App() {
       setReport(rep);
       setEvalReport(ev);
       setAudit(au);
+      setAssistant(aq);
       setDemoMode(isDemoMode());
       setError(null);
     } catch (err) {
@@ -103,6 +109,9 @@ export default function App() {
       void loadPlatform();
     }
   }, [view, loadPlatform]);
+
+  const aqCase: AssistantCase | null =
+    assistant?.cases.find((c) => c.case_id === aqCaseId) ?? null;
 
   const activeRun = platformRuns ? platformRuns[runKey] : null;
   const activeCase: PlatformCase | null =
@@ -239,6 +248,12 @@ export default function App() {
           onClick={() => setView("platform")}
         >
           Platform review
+        </button>
+        <button
+          className={view === "assistant" ? "tab active" : "tab"}
+          onClick={() => setView("assistant")}
+        >
+          Assistant quality
         </button>
         <button className="tab refresh" onClick={() => void load()}>
           Refresh
@@ -736,6 +751,166 @@ export default function App() {
                   </p>
                 )}
               </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {view === "assistant" && (
+        <section>
+          <h2>Assistant quality — judge alignment &amp; citation groundedness</h2>
+          <p className="muted">
+            A frozen 16-case corpus of assistant answers over a fictional enterprise knowledge
+            base (Northbeam Logistics). Two measurements, both computed from the text: (1) a
+            deterministic local rubric judge — a stand-in for an LLM judge, <em>not</em> an LLM —
+            scored against adjudicated human labels (majority vote; three-way splits broken by
+            the highest-reliability rater), with every disagreement surfaced and both labels
+            kept; (2) citation groundedness per claim: a claim is supported only if its numbers
+            appear in the cited source and its content-token containment clears 0.45; citations
+            to sources that do not exist are flagged as fabricated.
+          </p>
+          {assistant && (
+            <>
+              <div className="cards">
+                <div className="card">
+                  <h3>Judge vs human alignment</h3>
+                  <p>
+                    Agreement {assistant.alignment.exact_agreement_pct}% · kappa{" "}
+                    {assistant.alignment.cohens_kappa}
+                  </p>
+                  <p className="muted">
+                    {assistant.alignment.agreed}/{assistant.alignment.cases} cases agreed ·{" "}
+                    {assistant.alignment.disagreements.length} disagreements surfaced · judge:{" "}
+                    {assistant.alignment.judge}
+                  </p>
+                </div>
+                <div className="card">
+                  <h3>Citation groundedness</h3>
+                  <p>
+                    Mean case score {assistant.groundedness.mean_case_groundedness} · supported
+                    share {assistant.groundedness.supported_share}
+                  </p>
+                  <p className="muted">
+                    {assistant.groundedness.claims} claims:{" "}
+                    {Object.entries(assistant.groundedness.verdict_counts)
+                      .map(([k, v]) => `${v} ${k}`)
+                      .join(" · ")}
+                  </p>
+                </div>
+                <div className="card">
+                  <h3>What the disagreements show</h3>
+                  <p>
+                    The judge overrates cited-but-unsupported answers and underrates
+                    correct-but-uncited ones.
+                  </p>
+                  <p className="muted">
+                    Groundedness catches the first failure; only the human raters catch a fluent
+                    answer to the wrong question.
+                  </p>
+                </div>
+              </div>
+              <h3>Judge / human disagreements — both labels kept</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Case</th>
+                    <th>Category</th>
+                    <th>Judge</th>
+                    <th>Human gold</th>
+                    <th>Adjudication</th>
+                    <th>Groundedness</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {assistant.alignment.disagreements.map((d) => {
+                    const gc = assistant.cases.find((c) => c.case_id === d.case_id);
+                    return (
+                      <tr key={d.case_id} className="drift" onClick={() => setAqCaseId(d.case_id)}>
+                        <td>{d.case_id}</td>
+                        <td>{d.category}</td>
+                        <td>{d.judge_label}</td>
+                        <td>{d.human_gold}</td>
+                        <td>{d.adjudication_rule}</td>
+                        <td>{gc ? gc.groundedness : "—"}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <h3>All cases — click a case for its claims</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Case</th>
+                    <th>Category</th>
+                    <th>Judge</th>
+                    <th>Raters (A/B/C)</th>
+                    <th>Human gold</th>
+                    <th>Agree?</th>
+                    <th>Groundedness</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {assistant.cases.map((c) => (
+                    <tr
+                      key={c.case_id}
+                      className={c.agree ? undefined : "drift"}
+                      onClick={() => setAqCaseId(c.case_id)}
+                    >
+                      <td>{c.case_id}</td>
+                      <td>{c.category}</td>
+                      <td>{c.judge_label}</td>
+                      <td>
+                        {c.human_ratings["R-A"]}/{c.human_ratings["R-B"]}/{" "}
+                        {c.human_ratings["R-C"]}
+                      </td>
+                      <td>{c.human_gold}</td>
+                      <td>{c.agree ? "yes" : "NO"}</td>
+                      <td>{c.groundedness}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+          {aqCase && (
+            <div className="detail">
+              <h2>
+                {aqCase.case_id} — judge: {aqCase.judge_label} · human gold: {aqCase.human_gold}{" "}
+                · groundedness {aqCase.groundedness}
+              </h2>
+              <p>
+                <strong>Question:</strong> {aqCase.question}
+              </p>
+              <p>
+                <strong>Answer:</strong> {aqCase.answer}
+              </p>
+              <p>
+                <strong>Judge features:</strong> citation coverage{" "}
+                {aqCase.judge_features.citation_coverage} · question overlap{" "}
+                {aqCase.judge_features.question_overlap} ·{" "}
+                <strong>Adjudication:</strong> {aqCase.adjudication_rule}
+              </p>
+              <h3>Claims</h3>
+              {aqCase.claims.map((claim, i) => (
+                <div key={i} className="finding">
+                  <p>
+                    <strong>{claim.verdict}</strong>
+                    {claim.cited.length ? ` · cites ${claim.cited.join(", ")}` : " · no citation"}{" "}
+                    — {claim.text}
+                  </p>
+                  <p className="muted">{claim.reason}</p>
+                </div>
+              ))}
+              <h3>Sources</h3>
+              {aqCase.sources.map((s) => (
+                <p key={s.source_id}>
+                  <strong>
+                    [{s.source_id}] {s.title}:
+                  </strong>{" "}
+                  {s.text}
+                </p>
+              ))}
             </div>
           )}
         </section>

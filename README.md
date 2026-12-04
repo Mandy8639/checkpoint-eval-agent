@@ -17,7 +17,8 @@ Not affiliated with David AI. All data is synthetic.
 
 https://mandy8639.github.io/checkpoint-eval-agent/ — the dashboard
 served from GitHub Pages, running entirely in the browser from a frozen
-snapshot of the real eval data (48/48, calibration agreement 94.44%).
+snapshot of the real eval data (48/48, calibration agreement 94.44%,
+plus the Assistant quality tab below).
 Intake and publish need the live API: run the FastAPI backend locally
 (see "Run it"). Nothing in the demo publishes or changes a real system.
 
@@ -37,7 +38,7 @@ gold labels, so the quality is measured, not asserted.
 
 | Check | Result |
 | --- | --- |
-| Tests | 56/56 pass, ruff check + format clean |
+| Tests | 118/118 pass, ruff check + format clean |
 | Frozen eval | 48/48 pass — true_regression 10/10, improvement 8/8, no_change 8/8, detector_edge 8/8, insufficient_evidence 6/6, injection 5/5, pause_case 3/3 |
 | False regression flags / false publishes | 0 / 0 |
 | Human gates checked | 48/48 |
@@ -45,6 +46,10 @@ gold labels, so the quality is measured, not asserted.
 | Golden hash | `3be4dc071788557d475abab303b28746fcbeb348c49f57ceda7e442d58f25359` |
 | Calibration (36 scenarios, computed by the code) | exact agreement 94.44%, precision 0.9091, recall 0.9091, Cohen's kappa 0.869 (TP 10 / FP 1 / FN 1 / TN 24) |
 | Draft checkpoint report | 11 detector-flagged regressions over 36 scenarios, recommendation HOLD (draft only) |
+| Assistant-quality frozen eval | 16/16 cases pass (see the Assistant quality section) |
+| Judge alignment (16 cases, computed by the code) | exact agreement 56.25%, Cohen's kappa 0.3253, 7 disagreements surfaced |
+| Groundedness (30 claims, computed by the code) | 19 supported / 7 uncited / 2 unsupported / 2 fabricated citations, mean case score 0.5729 |
+| Assistant golden hash | `845fdbaac98d7c0f3301524873c72cc2cfeb7b9a1232db30b47173aaa24c0c74` |
 
 Calibration is honest about its two disagreements, both authored into
 the corpus on purpose and kept out of the eval cases: SC-35, a subtle
@@ -188,12 +193,88 @@ assertions — it does not judge paraphrases or free-form notes (see
 (`platform_data/text_to_sql_v1.json`) reuses the same registry, scorer
 and runner as a second workload.
 
+## Assistant quality (judge alignment + citation groundedness)
+
+Built for a Machine Learning Engineer, Assistant Quality application
+at Glean. Not affiliated with Glean. All data is synthetic.
+
+The extension measures the quality of an enterprise assistant's
+*answers* the way an assistant-quality team would: a judge scores each
+answer, the judge is itself measured against human labels, and every
+answer's citations are checked for groundedness. The corpus is 16
+question/answer cases over a fictional internal knowledge base
+(Northbeam Logistics): policies for PTO, VPN setup, expenses,
+passwords, onboarding, security incidents, travel, benefits and more,
+each with the sources the assistant was allowed to cite and frozen
+quality ratings from three synthetic human raters.
+
+**1. LLM-judge scoring with human alignment reporting.** The judge is
+a *deterministic local rubric scorer* — a stand-in for an LLM judge,
+not one (see the honesty section). It rates each answer
+good / acceptable / poor from two surface features: citation coverage
+(share of claims carrying a citation marker; validity is deliberately
+not checked) and question overlap (content-token containment of the
+question in the answer). Human labels are adjudicated from the three
+raters by majority vote; a three-way split is broken by the
+highest-reliability rater — the adjudication pattern from the
+ground-truth-agent repo — and disagreements among raters are logged
+with both labels kept. The alignment report then compares judge vs
+adjudicated gold: exact agreement, Cohen's kappa, a confusion table,
+and the per-case disagreement list.
+
+The measured result is deliberately not flattering: **agreement
+56.25%, kappa 0.3253, 7 of 16 cases in disagreement.** The
+disagreements are the designed failure modes, each one surfaced with
+the case attached: the judge *overrates* answers whose citations look
+right but whose claims are unsupported (a 20-day PTO policy answered
+as 30 days; an invented 500-dollar stipend) or fabricated (a citation
+to a source that does not exist), and it *underrates* correct answers
+that carry no citations, a terse correct answer, and — the case only
+humans catch — a fluent, fully cited answer to a different question
+than the one asked. That is the point of the exercise: a judge is a
+measurement instrument, and this report is how you find out where it
+is miscalibrated before you trust it.
+
+**2. Citation / groundedness scoring as a first-class metric.** Each
+answer is segmented into claims (one per sentence). A claim is
+`supported` only if every numeric token in it (day counts, dollar
+figures, deadlines) appears in the cited source text *and* its
+content-token containment in the cited text clears 0.45; it is
+`unsupported` when the cited text does not back it, `uncited` when it
+carries no citation marker (unverifiable — the scorer does not guess),
+and `fabricated_citation` when it cites a source that does not exist.
+Groundedness is reported per claim, per case and in aggregate
+alongside the eval metrics: over the frozen corpus, **19 supported /
+7 uncited / 2 unsupported / 2 fabricated citations across 30 claims,
+mean case score 0.5729** — every one of those verdicts is computed
+from the answer and source text, and the two scorers catch different
+things (the judge never sees the fabricated citation in AQ-08's
+answer as a quality problem the way the groundedness scorer does, and
+the groundedness scorer cannot see that AQ-12 answers the wrong
+question).
+
+**The frozen gate.** `eval/assistant_golden.json` freezes authored
+expectations per case — per-claim verdicts, judge label, adjudicated
+gold label, disagreement flag — written from the case design, plus an
+aggregate block (agreement %, kappa) computed from the expected labels
+alone. `eval/run_assistant_eval.py` verifies the golden hash, then
+checks the scorers reproduce every expectation exactly; it runs in CI
+next to the original frozen eval, which is untouched (the original
+48/48 still reproduces byte-for-byte; its golden hash is pinned in
+the tests).
+
+```bash
+.venv/bin/python eval/run_assistant_eval.py   # frozen 16-case assistant-quality eval
+# API + dashboard: GET /api/assistant-quality, "Assistant quality" tab
+```
+
 ## Run it
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e .
-.venv/bin/python -m pytest tests/ -q          # 56 tests
+.venv/bin/python -m pytest tests/ -q          # 118 tests
 .venv/bin/python eval/run_eval.py             # frozen 48-case eval
+.venv/bin/python eval/run_assistant_eval.py   # frozen 16-case assistant-quality eval
 .venv/bin/uvicorn checkpoint_eval.api:app --reload   # http://localhost:8000
 cd frontend && npm install && npm run build   # dashboard (served at /)
 .venv/bin/python -m checkpoint_eval.mcp_server       # MCP server (stdio)
@@ -203,6 +284,29 @@ cd frontend && npm install && npm run build   # dashboard (served at /)
 
 - Built for a Forward Deployed Engineer, Evals application at David AI.
   Not affiliated with David AI. All data is synthetic.
+- The Assistant quality section was built for a Machine Learning
+  Engineer, Assistant Quality application at Glean. Not affiliated
+  with Glean. Northbeam Logistics, its policies and its raters are
+  fictional.
+- **The "judge" is not an LLM.** It is a deterministic heuristic
+  rubric scorer (citation coverage + question overlap) that runs
+  locally at $0.00 with no model or API calls. It stands in for an
+  LLM judge so the *alignment methodology* — golden set, agreement,
+  kappa, surfaced disagreements — can be demonstrated reproducibly.
+  No live model produced any score in this repo, and the dashboard
+  labels the judge the same way.
+- The assistant-quality human ratings are a frozen *synthetic* rating
+  set, authored with the corpus — alignment measures judge-vs-authored-label
+  agreement on this corpus, not agreement with real raters.
+- Groundedness is a lexical proxy, not semantic entailment: numeric
+  tokens must match the cited text exactly and content-token
+  containment must clear a stated threshold. A claim can pass it and
+  still be wrong in ways word overlap cannot see, and a correct
+  paraphrase can fail it; the per-claim reasons are shown so a human
+  can audit the verdicts.
+- This build adds evaluation and groundedness measurement only. It
+  contains no post-training, fine-tuning or reinforcement-learning
+  work, and nothing in it should be read as claiming any.
 - Meridian Contact Cloud and the Meridian Voice model family are
   fictional; no real customer, call, transcript or voice model is used.
 - The human ratings are a frozen *synthetic* rating set, authored with

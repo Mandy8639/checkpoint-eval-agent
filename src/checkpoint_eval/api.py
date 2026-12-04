@@ -25,6 +25,10 @@
   platform run reports (visit-notes failing + corrected, text-to-sql).
 - ``GET`` / ``POST /api/platform/reviews`` — human review verdicts for
   platform cases, stored separately from the automated verdicts.
+- ``GET /api/assistant-quality`` — the assistant-quality extension:
+  deterministic-judge vs human alignment (agreement, Cohen's kappa,
+  disagreements with both labels kept) and citation/groundedness
+  scores over the frozen 16-case assistant corpus, per case.
 
 The dashboard (``frontend/dist``) is served at ``/`` when built.
 Run: ``uvicorn checkpoint_eval.api:app --reload``.
@@ -41,7 +45,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from checkpoint_eval.agent import AgentResult, CheckpointEvalAgent
+from checkpoint_eval.assistant_corpus import CASES as ASSISTANT_CASES
 from checkpoint_eval.calibration import calibrate
+from checkpoint_eval.groundedness import groundedness_report
+from checkpoint_eval.judge import alignment_report
 from checkpoint_eval.corpus import BY_ID, REQUESTER_BY_ID, SCENARIOS
 from checkpoint_eval.detectors import regression_diff
 from checkpoint_eval.platform_dataset import load_dataset
@@ -363,6 +370,50 @@ def platform_review_create(payload: ReviewRequest) -> dict:
     if payload.case_id not in dataset.case_ids:
         raise HTTPException(status_code=422, detail=f"unknown case: {payload.case_id}")
     return add_review(payload.model_dump())
+
+
+# ---------------------------------------------------------------------------
+# Assistant quality (judge alignment + citation groundedness)
+#
+# - ``GET /api/assistant-quality`` — one combined report over the frozen
+#   16-case assistant corpus: the alignment block (judge vs adjudicated
+#   human gold: agreement, kappa, confusion, disagreements), the
+#   groundedness block (per-claim verdict counts, mean case score) and
+#   per-case rows merging both, with the question, answer and sources
+#   so a disagreement can be traced to the exact claim.
+# The judge is a deterministic local heuristic, labelled as such in the
+# payload itself (``alignment.judge``); it is not an LLM.
+# ---------------------------------------------------------------------------
+
+
+@app.get("/api/assistant-quality")
+def assistant_quality() -> dict:
+    alignment = alignment_report(ASSISTANT_CASES)
+    grounded = groundedness_report(ASSISTANT_CASES)
+    alignment_by_id = {row["case_id"]: row for row in alignment["rows"]}
+    grounded_by_id = {row["case_id"]: row for row in grounded["rows"]}
+    cases = []
+    for case in ASSISTANT_CASES:
+        a = alignment_by_id[case["id"]]
+        g = grounded_by_id[case["id"]]
+        cases.append(
+            {
+                "case_id": case["id"],
+                "category": case["category"],
+                "question": case["question"],
+                "answer": case["answer"],
+                "sources": case["sources"],
+                "judge_label": a["judge_label"],
+                "judge_features": a["judge_features"],
+                "human_ratings": a["human_ratings"],
+                "human_gold": a["human_gold"],
+                "adjudication_rule": a["adjudication_rule"],
+                "agree": a["agree"],
+                "groundedness": g["groundedness"],
+                "claims": g["claims"],
+            }
+        )
+    return {"alignment": alignment, "groundedness": grounded, "cases": cases}
 
 
 # Keep asdict import used by future dataclass views.

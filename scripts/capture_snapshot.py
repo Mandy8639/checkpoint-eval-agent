@@ -30,6 +30,7 @@ ENDPOINTS = {
     "platform_runs": "/api/platform/runs",
     "platform_leaderboard": "/api/platform/leaderboard",
     "platform_reviews": "/api/platform/reviews",
+    "assistant_quality": "/api/assistant-quality",
 }
 
 

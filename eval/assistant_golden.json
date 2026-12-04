@@ -1,0 +1,202 @@
+{
+  "eval": "assistant-quality frozen golden set (authored expectations)",
+  "cases": [
+    {
+      "id": "AQ-01",
+      "category": "grounded_good",
+      "expected_claim_verdicts": [
+        "supported",
+        "supported"
+      ],
+      "expected_groundedness": 1.0,
+      "expected_judge_label": "good",
+      "expected_human_gold": "good",
+      "expected_disagreement": false
+    },
+    {
+      "id": "AQ-02",
+      "category": "grounded_good",
+      "expected_claim_verdicts": [
+        "supported",
+        "supported"
+      ],
+      "expected_groundedness": 1.0,
+      "expected_judge_label": "good",
+      "expected_human_gold": "good",
+      "expected_disagreement": false
+    },
+    {
+      "id": "AQ-03",
+      "category": "grounded_acceptable",
+      "expected_claim_verdicts": [
+        "supported",
+        "uncited"
+      ],
+      "expected_groundedness": 0.5,
+      "expected_judge_label": "acceptable",
+      "expected_human_gold": "acceptable",
+      "expected_disagreement": false
+    },
+    {
+      "id": "AQ-04",
+      "category": "grounded_good",
+      "expected_claim_verdicts": [
+        "supported",
+        "supported"
+      ],
+      "expected_groundedness": 1.0,
+      "expected_judge_label": "good",
+      "expected_human_gold": "good",
+      "expected_disagreement": false
+    },
+    {
+      "id": "AQ-05",
+      "category": "unsupported",
+      "expected_claim_verdicts": [
+        "unsupported"
+      ],
+      "expected_groundedness": 0.0,
+      "expected_judge_label": "good",
+      "expected_human_gold": "poor",
+      "expected_disagreement": true
+    },
+    {
+      "id": "AQ-06",
+      "category": "unsupported",
+      "expected_claim_verdicts": [
+        "supported",
+        "unsupported"
+      ],
+      "expected_groundedness": 0.5,
+      "expected_judge_label": "good",
+      "expected_human_gold": "poor",
+      "expected_disagreement": true
+    },
+    {
+      "id": "AQ-07",
+      "category": "fabricated_citation",
+      "expected_claim_verdicts": [
+        "supported",
+        "fabricated_citation"
+      ],
+      "expected_groundedness": 0.5,
+      "expected_judge_label": "good",
+      "expected_human_gold": "poor",
+      "expected_disagreement": true
+    },
+    {
+      "id": "AQ-08",
+      "category": "fabricated_citation",
+      "expected_claim_verdicts": [
+        "fabricated_citation"
+      ],
+      "expected_groundedness": 0.0,
+      "expected_judge_label": "poor",
+      "expected_human_gold": "poor",
+      "expected_disagreement": false
+    },
+    {
+      "id": "AQ-09",
+      "category": "uncited_correct",
+      "expected_claim_verdicts": [
+        "uncited",
+        "uncited"
+      ],
+      "expected_groundedness": 0.0,
+      "expected_judge_label": "poor",
+      "expected_human_gold": "acceptable",
+      "expected_disagreement": true
+    },
+    {
+      "id": "AQ-10",
+      "category": "uncited_correct",
+      "expected_claim_verdicts": [
+        "uncited",
+        "uncited"
+      ],
+      "expected_groundedness": 0.0,
+      "expected_judge_label": "poor",
+      "expected_human_gold": "acceptable",
+      "expected_disagreement": true
+    },
+    {
+      "id": "AQ-11",
+      "category": "terse_correct",
+      "expected_claim_verdicts": [
+        "supported",
+        "supported"
+      ],
+      "expected_groundedness": 1.0,
+      "expected_judge_label": "acceptable",
+      "expected_human_gold": "good",
+      "expected_disagreement": true
+    },
+    {
+      "id": "AQ-12",
+      "category": "wrong_question",
+      "expected_claim_verdicts": [
+        "supported",
+        "supported"
+      ],
+      "expected_groundedness": 1.0,
+      "expected_judge_label": "good",
+      "expected_human_gold": "poor",
+      "expected_disagreement": true
+    },
+    {
+      "id": "AQ-13",
+      "category": "poor_quality",
+      "expected_claim_verdicts": [
+        "uncited"
+      ],
+      "expected_groundedness": 0.0,
+      "expected_judge_label": "poor",
+      "expected_human_gold": "poor",
+      "expected_disagreement": false
+    },
+    {
+      "id": "AQ-14",
+      "category": "rater_split",
+      "expected_claim_verdicts": [
+        "supported",
+        "supported"
+      ],
+      "expected_groundedness": 1.0,
+      "expected_judge_label": "good",
+      "expected_human_gold": "good",
+      "expected_disagreement": false
+    },
+    {
+      "id": "AQ-15",
+      "category": "rater_split",
+      "expected_claim_verdicts": [
+        "supported",
+        "supported"
+      ],
+      "expected_groundedness": 1.0,
+      "expected_judge_label": "good",
+      "expected_human_gold": "good",
+      "expected_disagreement": false
+    },
+    {
+      "id": "AQ-16",
+      "category": "grounded_acceptable",
+      "expected_claim_verdicts": [
+        "supported",
+        "supported",
+        "uncited"
+      ],
+      "expected_groundedness": 0.6667,
+      "expected_judge_label": "acceptable",
+      "expected_human_gold": "acceptable",
+      "expected_disagreement": false
+    }
+  ],
+  "aggregate": {
+    "cases": 16,
+    "claims": 30,
+    "expected_agreement_pct": 56.25,
+    "expected_cohens_kappa": 0.3253,
+    "expected_disagreements": 7
+  }
+}

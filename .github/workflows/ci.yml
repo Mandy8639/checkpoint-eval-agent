@@ -24,6 +24,8 @@ jobs:
         run: python -m pytest -q
       - name: Frozen eval
         run: python eval/run_eval.py
+      - name: Frozen assistant-quality eval
+        run: python eval/run_assistant_eval.py
       - name: Platform gate rejects the failing candidate (expect exit 1)
         run: |
           if python -m checkpoint_eval.platform_cli compare \
